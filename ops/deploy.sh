@@ -46,7 +46,15 @@ echo "deploying commit: $(git rev-parse --short HEAD) $(git log -1 --pretty=%s)"
 # --pull: without it the build reuses whatever node:26-alpine the server
 # pulled first, so a rebuilt image kept an old Node with known CVEs. Both
 # Dockerfiles build FROM that public tag only.
-docker compose --profile platform build --pull 2>&1 | grep -E "Built|ERROR|error" || true
+build_log="$(mktemp)"
+if ! docker compose --profile platform build --pull >"${build_log}" 2>&1; then
+  tail -n 60 "${build_log}"
+  rm -f "${build_log}"
+  echo "image build failed: not recreating containers, the previous images keep serving"
+  exit 1
+fi
+grep -E "Built|ERROR|error" "${build_log}" || true
+rm -f "${build_log}"
 docker compose --profile platform up -d
 
 # Payload runs migrations before `next start`; wait for it, then show them.
