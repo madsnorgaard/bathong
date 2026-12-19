@@ -43,7 +43,10 @@ fi
 git checkout -q -B main "${target}"
 echo "deploying commit: $(git rev-parse --short HEAD) $(git log -1 --pretty=%s)"
 
-docker compose --profile platform build 2>&1 | grep -E "Built|ERROR|error" || true
+# --pull: without it the build reuses whatever node:26-alpine the server
+# pulled first, so a rebuilt image kept an old Node with known CVEs. Both
+# Dockerfiles build FROM that public tag only.
+docker compose --profile platform build --pull 2>&1 | grep -E "Built|ERROR|error" || true
 docker compose --profile platform up -d
 
 # Payload runs migrations before `next start`; wait for it, then show them.
@@ -53,6 +56,7 @@ for _ in $(seq 1 60); do
 done
 docker logs --since 5m "${payload_container}" 2>&1 | grep -E "Migrat|Ready in|rror" || true
 docker ps --format '{{.Names}}\t{{.Status}}' | grep -E "${site}_(payload|nuxt|db)"
+echo "node: payload $(docker exec "${payload_container}" node -v) nuxt $(docker exec "${site}_nuxt" node -v)"
 
 # The site must answer before we call it done.
 for _ in $(seq 1 12); do
