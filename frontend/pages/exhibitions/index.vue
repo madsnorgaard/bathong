@@ -86,7 +86,7 @@ useShareMeta({
             :preload="i === 0"
             :img-attrs="{ class: 'work-img' }"
           />
-          <FrameCaption standalone :credit="item.lead.credit" />
+          <FrameCaption :credit="item.lead.credit" />
         </figure>
       </div>
       <div class="feature-plate on-jacaranda">
@@ -124,7 +124,7 @@ useShareMeta({
               loading="lazy"
               :img-attrs="{ class: 'work-img' }"
             />
-            <FrameCaption standalone :credit="item.lead.credit" />
+            <FrameCaption :credit="item.lead.credit" />
           </figure>
           <h3 class="b-display-2">{{ item.doc.title }}</h3>
           <p class="b-caption">
@@ -157,7 +157,7 @@ useShareMeta({
           </NuxtLink>
         </li>
         <li>
-          <NuxtLink to="/about#membership" class="row-link">
+          <NuxtLink to="/join" class="row-link">
             How membership works
             <small>The wall is one of the things it is for</small>
           </NuxtLink>

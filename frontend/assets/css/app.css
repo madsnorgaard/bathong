@@ -164,6 +164,30 @@ a:hover :is(.b-display-2, .title) {
   }
 }
 
+/* the reel: photographs at one height, read sideways, the next one showing */
+.reel {
+  --h: min(60svh, 38vw);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) var(--space-3);
+  overflow-x: auto;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--grey-warm) transparent;
+}
+.reel > * {
+  flex: none;
+  width: min(88vw, calc(var(--h) * var(--r, 1.5)));
+  margin: 0;
+}
+@media (max-width: 840px) {
+  .reel {
+    --h: min(60svh, 58vw);
+  }
+}
+
 /* W5: the route map. Self-hosted basemap on the ink ground, jacaranda line.
    The caption carries the OSM attribution in every state (ODbL). */
 .route-map {

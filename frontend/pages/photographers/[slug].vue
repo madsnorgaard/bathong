@@ -1,10 +1,10 @@
 <script setup lang="ts">
 /**
  * The photographer page (W4): a photographer's front page, hosted by us.
- * Count row with real numbers only or it does not render. Essays first,
- * then the newest frames as a staggered run where every frame opens, the
- * member's albums, the exhibitions that hang their frames, and the workshops
- * they facilitated on paper. The copyright line is a jacaranda plate, on the
+ * The work first: the frames as a reel where every one opens, then the
+ * words, the essays, the member's albums, the exhibitions that hang their frames, and the workshops
+ * they facilitated on paper. The count row comes last, with real numbers only
+ * or not at all. The copyright line is a jacaranda plate, on the
  * record.
  */
 import type { Person, Essay, Frame, Album, Media, Workshop, Exhibition, SiteSetting } from '~/types/payload-types'
@@ -40,7 +40,7 @@ const [
   ),
   useCmsData<List<Frame>>(
     `person-frames-${slug}`,
-    `/api/frames?where[photographer][equals]=${personId}&sort=-createdAt&limit=12&depth=1`,
+    `/api/frames?where[photographer][equals]=${personId}&sort=-createdAt&limit=24&depth=1`,
   ),
   // depth 1 so the cover arrives as Media; anonymous readers get published albums only
   useCmsData<List<Album>>(
@@ -68,7 +68,11 @@ const essays = computed(() => essaysData.value?.docs ?? [])
 // Restricted media (a photocall entry still under judging) populates as an
 // id for anonymous readers; a frame without a picture is not shown.
 const frames = computed(() =>
-  (framesData.value?.docs ?? []).filter((f) => Boolean(mediaSrc(f.image as never))),
+  (framesData.value?.docs ?? [])
+    .filter((f) => Boolean(mediaSrc(f.image as never)))
+    // one photograph can stand in two essays as two frames; here it hangs once
+    .filter((f, i, all) => all.findIndex((other) => frameMedia(other)?.id === frameMedia(f)?.id) === i)
+    .slice(0, 12),
 )
 const framesTotal = computed(() => framesData.value?.totalDocs ?? 0)
 const albums = computed(() => albumsData.value?.docs ?? [])
@@ -128,6 +132,10 @@ function essayLeadSrc(essay: Essay): string | null {
 function essayLeadAlt(essay: Essay): string {
   const lead = essay.leadFrame
   return lead && typeof lead === 'object' ? (frameMedia(lead)?.alt ?? '') : ''
+}
+function essayAspect(essay: Essay): number {
+  const lead = essay.leadFrame
+  return mediaAspect(lead && typeof lead === 'object' ? lead.image : null)
 }
 const licensingLine = computed(() =>
   person.value?.showContact && person.value?.contactEmail
@@ -200,40 +208,14 @@ function onViewerKey(e: KeyboardEvent) {
 
 <template>
   <div v-if="person">
-    <section class="chapter">
+    <section class="chapter who">
       <PhotographerHeader :person="person" :fallback-email="settings?.contactEmail" />
     </section>
 
-    <section v-if="counts.length" class="counts b-caption" aria-label="Body of work">
-      <span v-for="c in counts" :key="c.label">
-        <NuxtLink v-if="c.to" :to="c.to">{{ c.label }} <b>{{ c.n }}</b></NuxtLink>
-        <template v-else>{{ c.label }} <b>{{ c.n }}</b></template>
-      </span>
-    </section>
-
-    <section class="share">
-      <ShareRow :title="person.name" />
-    </section>
-
-    <section v-if="essays.length" class="chapter">
-      <ChapterHead title="Essays" />
-      <div class="essay-grid">
-        <NuxtLink v-for="essay in essays" :key="essay.id" :to="`/stories/${essay.slug}`" class="card">
-          <BFrame
-            :src="essayLeadSrc(essay)"
-            :alt="essayLeadAlt(essay)"
-            sizes="xs:100vw md:33vw lg:33vw xl:33vw"
-            class="card-frame"
-          />
-          <h3 class="b-display-2">{{ essay.title }}</h3>
-        </NuxtLink>
-      </div>
-    </section>
-
     <!-- the newest frames, not a selection: the member's own edit comes later -->
-    <section v-if="frames.length" class="chapter">
-      <ChapterHead title="Newest frames" />
-      <div class="run hang">
+    <section v-if="frames.length" class="chapter work">
+      <h2 class="reel-head">Newest frames</h2>
+      <div class="run reel">
         <figure
           v-for="(frame, i) in frames"
           :key="frame.id"
@@ -254,24 +236,42 @@ function onViewerKey(e: KeyboardEvent) {
               :alt="frameAlt(frame)"
               :width="frameMedia(frame)?.width ?? undefined"
               :height="frameMedia(frame)?.height ?? undefined"
-              sizes="390:100vw xs:100vw md:60vw lg:60vw xl:60vw"
+              :sizes="reelSizes(mediaAspect(frame.image))"
               format="avif,webp"
-              :loading="i === 0 ? 'eager' : 'lazy'"
+              :loading="i < 2 ? 'eager' : 'lazy'"
               :img-attrs="{ class: 'run-img' }"
             />
           </a>
           <FrameCaption
-            standalone
             :credit="frameCredit(frame)"
             :place="frame.location ?? undefined"
             :time="frame.year ? String(frame.year) : undefined"
           />
-          <p v-if="frame.caption" class="b-caption note">{{ frame.caption }}</p>
         </figure>
       </div>
       <NuxtLink v-if="framesTotal > frames.length" :to="archivePath" class="b-kicker more">
         All {{ framesTotal }} frames in the archive
       </NuxtLink>
+    </section>
+
+    <section v-if="richTextParagraphs(person.bio as never).length" class="chapter words">
+      <PhotographerBio :person="person" />
+    </section>
+
+    <section v-if="essays.length" class="chapter">
+      <ChapterHead title="Essays" />
+      <div class="essay-grid">
+        <NuxtLink v-for="essay in essays" :key="essay.id" :to="`/stories/${essay.slug}`" class="card">
+          <BFrame
+            :src="essayLeadSrc(essay)"
+            :alt="essayLeadAlt(essay)"
+            :aspect="essayAspect(essay)"
+            sizes="xs:100vw md:50vw lg:50vw xl:50vw"
+            class="card-frame"
+          />
+          <h3 class="b-display-2">{{ essay.title }}</h3>
+        </NuxtLink>
+      </div>
     </section>
 
     <!-- the member's galleries: the cover as shot, the words beside it, sides alternating -->
@@ -290,7 +290,7 @@ function onViewerKey(e: KeyboardEvent) {
               loading="lazy"
               :img-attrs="{ class: 'run-img' }"
             />
-            <FrameCaption standalone :credit="albumImageCredit(albumCover(album) ?? {}, albumCredit(album))" />
+            <FrameCaption :credit="albumImageCredit(albumCover(album) ?? {}, albumCredit(album))" />
           </figure>
           <div class="album-words">
             <h3 class="b-display-2">{{ album.title }}</h3>
@@ -333,6 +333,19 @@ function onViewerKey(e: KeyboardEvent) {
       </ul>
     </section>
 
+    <section v-if="counts.length" class="counts b-caption" aria-label="Body of work">
+      <span v-for="c in counts" :key="c.label">
+        <NuxtLink v-if="c.to" :to="c.to">{{ c.label }} <b>{{ c.n }}</b></NuxtLink>
+        <template v-else>{{ c.label }} <b>{{ c.n }}</b></template>
+      </span>
+    </section>
+
+    <section class="share">
+      <ShareRow :title="person.name" />
+    </section>
+
+    <p class="chapter door b-lede">Your work could be here too. <NuxtLink to="/join">How membership works</NuxtLink></p>
+
     <!-- the copyright plate, on the record -->
     <section class="plate on-jacaranda">
       <p class="b-lede">All work © {{ person.name }}. {{ licensingLine }}</p>
@@ -359,7 +372,6 @@ function onViewerKey(e: KeyboardEvent) {
           :img-attrs="{ class: 'viewer-img' }"
         />
         <FrameCaption
-          standalone
           :credit="frameCredit(openFrame)"
           :index="frameIndex(openIndex + 1, frames.length)"
           :place="openFrame.location ?? undefined"
@@ -413,10 +425,24 @@ function onViewerKey(e: KeyboardEvent) {
   padding: var(--space-4) var(--gutter) 0;
   color: var(--grey-ghost);
 }
+.who {
+  padding-block: var(--space-5) var(--space-4);
+}
+.work {
+  padding-top: 0;
+}
+.reel-head {
+  font: 500 1.125rem / 1.3 var(--font-body);
+  margin: 0 0 var(--space-3);
+}
+.words {
+  padding-top: 0;
+}
 .essay-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4) var(--space-3);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5) var(--space-4);
+  align-items: start;
 }
 .card {
   color: inherit;
@@ -459,7 +485,6 @@ function onViewerKey(e: KeyboardEvent) {
 .more {
   display: inline-block;
   padding-block: var(--space-3);
-  margin-top: calc(var(--space-5) - var(--space-3));
   margin-bottom: calc(-1 * var(--space-3));
   color: var(--link-on-dark);
 }
@@ -593,8 +618,7 @@ function onViewerKey(e: KeyboardEvent) {
   .essay-grid {
     grid-template-columns: 1fr;
   }
-  .cell.wide,
-    .albums {
+  .albums {
     gap: var(--space-5);
   }
   .album,

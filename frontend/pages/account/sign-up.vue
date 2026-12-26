@@ -4,6 +4,7 @@
  * your inbox. The success state is the same whether the address was new or
  * already known, so the page never tells a stranger who is a member.
  */
+import type { Membership } from '~/types/payload-types'
 import { passwordProblem } from '~/utils/password'
 
 useShareMeta({ title: 'Make an account', description: 'Make a free Bathong. account. Membership comes after.' })
@@ -11,6 +12,8 @@ useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 
 const { user, signUp } = useAuth()
 if (user.value) await navigateTo('/account', { replace: true })
+
+const { data: membership } = await useCmsData<Membership>('membership', '/api/globals/membership')
 
 const name = ref('')
 const email = ref('')
@@ -61,7 +64,11 @@ async function submit() {
     </div>
 
     <form v-else class="account-form" novalidate @submit.prevent="submit">
-      <p class="lede">An account is free. Membership comes after, when you choose a plan.</p>
+      <p class="lede">
+        An account is free. Membership comes after, when you choose a plan:
+        {{ formatPrice(membership?.joiningFee) }} to join, then {{ formatPrice(membership?.priceMonthly) }} a month
+        or {{ formatPrice(membership?.priceAnnual) }} a year. <NuxtLink to="/join">What you get</NuxtLink>
+      </p>
       <BField v-model="name" label="Name" name="name" required autocomplete="name" />
       <BField v-model="email" label="Email" name="email" type="email" required autocomplete="email" />
       <BField
@@ -109,6 +116,11 @@ async function submit() {
 .lede {
   color: var(--grey-fog);
 }
+.lede a {
+  color: var(--paper);
+  text-decoration: underline var(--jacaranda) 2px;
+  text-underline-offset: 0.3em;
+}
 .state {
   border: 1px solid var(--grey-line);
   padding: var(--space-4);
@@ -133,7 +145,7 @@ async function submit() {
   overflow: hidden;
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .muted {
   color: var(--grey-ghost);

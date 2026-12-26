@@ -174,6 +174,8 @@ const secondaryMeta = computed(() => {
 })
 
 const call = computed(() => photocall.value?.docs?.[0] ?? null)
+// the lead is held by the screen's height as well as its width
+const leadVw = computed(() => Math.min(76, Math.ceil(leadRatio.value * 62)))
 const albums = computed(() => albumsData.value?.docs?.slice(0, 2) ?? [])
 </script>
 
@@ -186,14 +188,14 @@ const albums = computed(() => albumsData.value?.docs?.slice(0, 2) ?? [])
         :alt="leadFrame && typeof leadFrame.image === 'object' ? leadFrame.image?.alt ?? '' : ''"
         :aspect="leadRatio"
         eager
-        sizes="xs:100vw md:76vw lg:76vw xl:76vw"
+        :sizes="`xs:100vw md:${leadVw}vw lg:${leadVw}vw xl:${leadVw}vw`"
         class="lead-frame"
       />
       <div class="lead-label">
         <p class="b-credit">{{ leadFrame ? frameCredit(leadFrame) : 'Bathong. Collective' }}</p>
         <p v-if="leadWhere" class="b-caption">{{ leadWhere }}</p>
         <p v-if="leadFrame?.caption" class="lead-caption">{{ leadFrame.caption }}</p>
-        <p v-if="leadEssay" class="b-caption">
+        <p v-if="leadEssay" class="b-caption lead-essay">
           <NuxtLink :to="`/stories/${leadEssay.slug}`">{{ leadEssay.title }}</NuxtLink>
         </p>
       </div>
@@ -228,7 +230,7 @@ const albums = computed(() => albumsData.value?.docs?.slice(0, 2) ?? [])
       </div>
     </section>
 
-    <!-- the feed on ink, staggered -->
+    <!-- the feed on ink -->
     <section v-if="feedFrames.length" class="chapter">
       <ChapterHead title="The feed" />
       <p class="b-caption feed-note">
@@ -267,7 +269,7 @@ const albums = computed(() => albumsData.value?.docs?.slice(0, 2) ?? [])
         You keep your copyright. Always.
       </p>
       <div class="member-cta">
-        <BButton to="/about#membership" variant="ghost">How membership works</BButton>
+        <BButton to="/join" variant="ghost">How membership works</BButton>
       </div>
     </section>
 
@@ -377,16 +379,28 @@ const albums = computed(() => albumsData.value?.docs?.slice(0, 2) ?? [])
 }
 @media (max-width: 840px) {
   .lead {
-    display: block;
+    display: flex;
+    flex-direction: column;
+  }
+  /* the line before the caption: a phone gets the photograph, whose it is,
+     and what this place is, all on the first screen */
+  .lead-caption {
+    display: none;
+  }
+  .lead-essay a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .lead-frame {
     width: 100%;
   }
   .lead-label {
+    align-self: flex-start;
     padding: var(--space-2) var(--gutter) 0;
   }
   .lead-line {
-    padding: var(--space-5) var(--gutter) 0;
+    padding: var(--space-4) var(--gutter) 0;
     font-size: 1.75rem;
   }
   .albums-grid {

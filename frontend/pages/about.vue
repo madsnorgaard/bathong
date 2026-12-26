@@ -32,13 +32,7 @@ const senses = computed(() =>
 )
 const manifestoParagraphs = computed(() => richTextParagraphs(manifesto.value?.body as never))
 const directors = computed(() => people.value?.docs ?? [])
-const benefits = computed(() => membership.value?.benefits ?? [])
 const contactEmail = computed(() => settings.value?.contactEmail || null)
-// Join goes to sign-up on the site (the desk when signed in), unless the
-// global points it elsewhere.
-const { isSignedIn } = useAuth()
-const joinExternal = computed(() => membership.value?.joinUrl || null)
-const joinTo = computed(() => (isSignedIn.value ? '/account' : '/account/sign-up'))
 
 function personContact(person: Person): string | null {
   if (person.showContact && person.contactEmail) return person.contactEmail
@@ -104,48 +98,13 @@ function contactParts(person: Person): [string, string] {
     <!-- membership: the paper chapter -->
     <section id="membership" class="chapter chapter--paper membership">
       <ChapterHead title="Membership" />
-      <ul class="b-ruled benefits">
-        <li v-for="(benefit, i) in benefits" :key="i">
-          <div>
-            {{ benefit.title }}
-            <small v-if="benefit.description">{{ benefit.description }}</small>
-          </div>
-        </li>
-      </ul>
-      <!-- what it costs, beside what it is -->
-      <div class="terms">
-      <div class="fee" aria-label="The fee">
-        <p class="b-kicker fee-head">One membership, one price</p>
-        <dl class="fee-rows">
-          <div>
-            <dt class="b-caption">Join</dt>
-            <dd><span class="amount">{{ formatPrice(membership?.joiningFee) }}</span><small class="b-caption">once</small></dd>
-          </div>
-          <div>
-            <dt class="b-caption">Monthly</dt>
-            <dd><span class="amount">{{ formatPrice(membership?.priceMonthly) }}</span><small class="b-caption">a month</small></dd>
-          </div>
-          <div>
-            <dt class="b-caption">Annual</dt>
-            <dd><span class="amount">{{ formatPrice(membership?.priceAnnual) }}</span><small class="b-caption">a year</small></dd>
-          </div>
-        </dl>
-        <p v-if="membership?.priceNote" class="b-caption note">{{ membership.priceNote }}</p>
-      </div>
-
-      <!-- the door -->
-      <div class="join">
-        <p class="apply">
-          Anyone can join. An account is free; membership is a plan and a card.
+      <div>
+        <p class="b-lede">
+          Anyone can join. {{ formatPrice(membership?.joiningFee) }} once, then
+          {{ formatPrice(membership?.priceMonthly) }} a month or {{ formatPrice(membership?.priceAnnual) }} a year.
+          You keep your copyright. Always.
         </p>
-        <BButton v-if="joinExternal" :href="joinExternal" variant="signal">Join</BButton>
-        <BButton v-else :to="joinTo" variant="signal">Join</BButton>
-      </div>
-
-      <!-- the open door, on its own -->
-      <aside v-if="membership?.openDoorNote" class="open-door">
-        <p>{{ membership.openDoorNote }}</p>
-      </aside>
+        <BButton to="/join" variant="signal" class="how">How membership works</BButton>
       </div>
     </section>
 
@@ -236,92 +195,12 @@ function contactParts(person: Person): [string, string] {
   gap: 0 var(--space-6);
   align-items: start;
 }
-.membership > :deep(.chapter-head) {
-  grid-column: 1 / -1;
-}
-/* the fee block: ruled rows on paper, the amount in display type */
-
-.fee-head {
-  color: var(--grey-ink);
-  margin-bottom: var(--space-3);
-}
-.fee-rows {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0;
-  border-top: var(--border-frame);
-  border-bottom: var(--border-frame);
-}
-.fee-rows > div {
-  padding: var(--space-3) var(--space-3) var(--space-3) 0;
-  border-right: var(--hairline);
-}
-.fee-rows > div:last-child {
-  border-right: 0;
-}
-.fee-rows > div + div {
-  padding-left: var(--space-3);
-}
-.fee-rows dt {
-  color: var(--grey-ink);
-}
-.fee-rows dd {
-  margin: var(--space-1) 0 0;
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-.amount {
-  font-family: var(--font-display);
-  font-size: var(--text-display-2);
-  line-height: var(--leading-display);
-  text-transform: uppercase;
-}
-.fee-rows small {
-  color: var(--grey-ink);
-}
-.note {
-  margin-top: var(--space-3);
-  color: var(--grey-ink);
-  max-width: 62ch;
-}
-.join {
-  margin-top: var(--space-5);
-}
-.apply {
-  max-width: 62ch;
-  margin: 0 0 var(--space-3);
-}
-/* the open door: one sentence, set apart by the jacaranda rule */
-.open-door {
-  margin-top: var(--space-5);
-  padding-left: var(--space-3);
-  border-left: 3px solid var(--jacaranda);
-  max-width: 48ch;
-  color: var(--text-muted);
-}
-.open-door p {
-  margin: 0;
+.how {
+  margin-top: var(--space-4);
 }
 @media (max-width: 840px) {
   .membership {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-5);
-  }
-  .fee-rows {
-    grid-template-columns: 1fr;
-  }
-  .fee-rows > div {
-    border-right: 0;
-    border-bottom: var(--hairline);
-    padding: var(--space-3) 0;
-  }
-  .fee-rows > div:last-child {
-    border-bottom: 0;
-  }
-  .fee-rows > div + div {
-    padding-left: 0;
   }
 }
 .npc {

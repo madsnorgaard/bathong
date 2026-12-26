@@ -69,6 +69,7 @@ for (const path of [
   '/albums/demo-behind-the-walk',
   '/photographers/mads-norgaard',
   '/account/sign-up',
+  '/join',
   '/privacy',
 ]) {
   test(`${path} renders without CSP violations`, async ({ page }) => {

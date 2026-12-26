@@ -25,10 +25,10 @@ const { user, isSignedIn } = useAuth()
 const accountLink = computed(() =>
   isSignedIn.value ? { to: '/account', label: 'Account' } : { to: '/account/sign-in', label: 'Sign in' },
 )
-// Join is the door: an account first, then the plan. An active member is
+// Join is the door: the offer first, then an account, then the plan. An active member is
 // already through it, so the door goes and Account is the one link left.
 const joinLink = computed(() => {
-  if (!isSignedIn.value) return '/account/sign-up'
+  if (!isSignedIn.value) return '/join'
   return effectiveStatus(user.value) === 'active' ? null : '/account/join'
 })
 

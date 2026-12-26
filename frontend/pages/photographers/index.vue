@@ -52,6 +52,7 @@ useShareMeta({
       </NuxtLink>
     </div>
     <p v-if="!people.length" class="b-lede">The roster opens with the founding circle. TBC.</p>
+    <p class="door b-lede">Your work could be here. <NuxtLink to="/join">How membership works</NuxtLink></p>
   </div>
 </template>
 
@@ -70,6 +71,9 @@ useShareMeta({
 }
 .person:hover .b-display-2 {
   color: var(--link-on-dark);
+}
+.door {
+  margin-top: var(--space-6);
 }
 @media (max-width: 840px) {
   .roster {
