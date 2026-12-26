@@ -898,7 +898,7 @@ async function run() {
     slug: 'membership',
     data: {
       benefits: [
-        { title: 'Photowalks', description: 'Every walk, free for members.' },
+        { title: 'Photowalks', description: 'Every walk at the member price, R 100 instead of R 250.' },
         {
           title: 'The edit',
           description: 'Your frames on the table with the founding circle. Online or in person.',
