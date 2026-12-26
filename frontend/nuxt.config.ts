@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 const cmsUrl = process.env.NUXT_PUBLIC_CMS_URL || 'http://localhost:3001'
 const cmsOrigin = new URL(cmsUrl).origin
-const analyticsOrigin = 'https://analytics.theazanianprepper.online'
+const analyticsOrigin = 'https://analytics.madsnorgaard.net'
 const isProd = process.env.NODE_ENV === 'production'
 
 // Baseline security headers (#37), declared once: routeRules puts them on
