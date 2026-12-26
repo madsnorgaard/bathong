@@ -295,7 +295,7 @@ async function submitDelete() {
   min-height: 44px;
 }
 .linkish:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .error {
   color: var(--signal);

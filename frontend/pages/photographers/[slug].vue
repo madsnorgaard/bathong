@@ -409,7 +409,7 @@ function onViewerKey(e: KeyboardEvent) {
   margin-left: var(--space-1);
 }
 .counts a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .counts {
   border-top: 1px solid var(--grey-line);
@@ -451,7 +451,7 @@ function onViewerKey(e: KeyboardEvent) {
   gap: var(--space-2);
 }
 .card:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .cell {
   margin: 0;
@@ -515,7 +515,7 @@ function onViewerKey(e: KeyboardEvent) {
   gap: var(--space-2);
 }
 .album:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .door {
   margin-top: var(--space-2);
@@ -526,7 +526,7 @@ function onViewerKey(e: KeyboardEvent) {
   display: block;
 }
 .wall-link:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 /* the phase is a word, wider than a number: keep the titles on one edge */
 .b-ruled .wall-phase {

@@ -197,6 +197,6 @@ async function choose() {
   color: var(--grey-fog);
 }
 .b-caption a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 </style>

@@ -98,7 +98,7 @@ useShareMeta({
   color: var(--paper);
 }
 .byline a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .from-walk {
   margin: 0;
@@ -120,6 +120,6 @@ useShareMeta({
   padding-block: var(--space-3);
 }
 .back a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 </style>

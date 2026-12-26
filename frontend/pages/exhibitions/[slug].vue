@@ -278,7 +278,7 @@ useShareMeta({
   color: var(--paper);
 }
 .byline a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .facts {
   display: grid;
@@ -428,7 +428,7 @@ useShareMeta({
   gap: var(--space-2);
 }
 .essay:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .deck {
   color: var(--grey-fog);
@@ -445,7 +445,7 @@ useShareMeta({
   color: var(--grey-ghost);
 }
 .back a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 @media (max-width: 840px) {
   .where,

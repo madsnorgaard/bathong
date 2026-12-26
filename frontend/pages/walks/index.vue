@@ -139,7 +139,7 @@ useShareMeta({
   display: block;
 }
 .row-link:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .albums-link {
   margin-top: var(--space-4);

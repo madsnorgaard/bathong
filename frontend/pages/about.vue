@@ -187,7 +187,7 @@ function contactParts(person: Person): [string, string] {
   color: inherit;
 }
 .name-link:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .membership {
   display: grid;

@@ -154,7 +154,7 @@ function frameCount(essay: Essay): number {
 }
 .filters a.active,
 .filters a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .hero {
   display: grid;
@@ -175,7 +175,7 @@ function frameCount(essay: Essay): number {
 }
 .hero:hover .b-display-2,
 .card:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .grid {
   display: grid;

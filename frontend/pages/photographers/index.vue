@@ -70,7 +70,7 @@ useShareMeta({
   color: inherit;
 }
 .person:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .door {
   margin-top: var(--space-6);

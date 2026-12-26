@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * Sticky nav on the ink ground, hairline below. The page you are on ends in
+ * Sticky nav on the ink ground, hairline below. Signal is what answers: the
+ * link under the pointer, the page you are on in the open menu, Close. The page you are on ends in
  * the jacaranda stop, the way the mark does. Seven links, no more; Albums lives in the
  * footer. Join shows until the visitor is an active member. At 1180px,
  * where the bar stops fitting on one line, the links become a focus-trapped
@@ -201,9 +202,12 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
 }
-.links a:hover,
 .links a.router-link-active {
   color: var(--paper);
+}
+.links a:hover,
+.links a:focus-visible {
+  color: var(--signal);
 }
 .links a::after,
 .sheet-links a::after {
@@ -227,12 +231,15 @@ onBeforeUnmount(() => {
 }
 .account:hover,
 .account.router-link-active {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .sheet-toggle {
   display: none;
   color: var(--paper);
   border-color: var(--paper);
+}
+.sheet-toggle[aria-expanded='true'] {
+  color: var(--signal);
 }
 .sheet-toggle:hover {
   background: var(--paper);
@@ -288,8 +295,9 @@ onBeforeUnmount(() => {
     font-size: clamp(1.15rem, 3.8dvh, 2rem);
   }
   .sheet-links a:hover,
+  .sheet-links a:focus-visible,
   .sheet-links a.router-link-active {
-    color: var(--link-on-dark);
+    color: var(--hover-on-dark);
   }
   .sheet-actions {
     margin-top: auto;
@@ -308,7 +316,7 @@ onBeforeUnmount(() => {
   }
   .sheet-account:hover,
   .sheet-account.router-link-active {
-    color: var(--link-on-dark);
+    color: var(--hover-on-dark);
   }
 }
 </style>

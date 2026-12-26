@@ -87,7 +87,7 @@ async function copy() {
 /* the copy control follows whatever the plate does for links */
 .on-ink .share-copy:hover,
 .on-ink .share-copy:focus-visible {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .chapter--paper .share-copy:hover,
 .chapter--paper .share-copy:focus-visible {

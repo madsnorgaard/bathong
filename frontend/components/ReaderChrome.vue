@@ -71,7 +71,7 @@ const progress = computed(() =>
   min-width: 44px;
 }
 .close:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 @media (max-width: 840px) {
   .close-word {

@@ -196,7 +196,7 @@ function thumbSrc(url: string | null): string | null {
 }
 .filters a.active,
 .filters a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .count {
   color: var(--grey-ghost);
@@ -232,7 +232,7 @@ function thumbSrc(url: string | null): string | null {
   text-decoration: none;
 }
 .credit a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .meta {
   color: var(--grey-ghost);
@@ -241,7 +241,7 @@ function thumbSrc(url: string | null): string | null {
   color: inherit;
 }
 .meta a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .pager {
   display: flex;

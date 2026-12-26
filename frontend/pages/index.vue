@@ -327,7 +327,7 @@ const albums = computed(() => albumsData.value?.docs?.slice(0, 2) ?? [])
   display: block;
 }
 .programme-also .row-link:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .call-signal {
   padding: var(--space-4) var(--gutter);
@@ -345,7 +345,7 @@ const albums = computed(() => albumsData.value?.docs?.slice(0, 2) ?? [])
 }
 .call-signal :deep(.b-btn--ghost:hover) {
   background: var(--ink);
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .feed-note {
   margin: calc(-1 * var(--space-2)) 0 var(--space-4);
@@ -363,7 +363,7 @@ const albums = computed(() => albumsData.value?.docs?.slice(0, 2) ?? [])
   gap: var(--space-2);
 }
 .card:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .albums-link {
   margin-top: var(--space-4);

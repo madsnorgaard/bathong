@@ -249,7 +249,7 @@ useShareMeta({
   gap: var(--space-2);
 }
 .card:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .back {
   padding: 0 var(--gutter) var(--space-5);
@@ -258,7 +258,7 @@ useShareMeta({
   color: var(--grey-ghost);
 }
 .back a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 @media (max-width: 840px) {
   .album-grid {

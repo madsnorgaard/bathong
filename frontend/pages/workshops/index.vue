@@ -169,6 +169,6 @@ useShareMeta({
   display: block;
 }
 .row-link:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 </style>

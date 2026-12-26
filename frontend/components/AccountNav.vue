@@ -32,6 +32,6 @@ const showJoin = computed(() => effectiveStatus(user.value) !== 'active')
 }
 .account-nav a:hover,
 .account-nav a.router-link-exact-active {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 </style>

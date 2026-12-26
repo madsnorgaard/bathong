@@ -66,7 +66,7 @@ useShareMeta({
   margin-top: var(--space-5);
 }
 .card:hover .b-display-2 {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 @media (max-width: 840px) {
   .grid {

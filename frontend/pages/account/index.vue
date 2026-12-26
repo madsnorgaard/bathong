@@ -252,7 +252,7 @@ async function signOut() {
   color: var(--paper);
 }
 .row a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .notes {
   border-left: 2px solid var(--jacaranda);

@@ -233,7 +233,7 @@ async function save() {
   color: var(--grey-fog);
 }
 .actions a:hover {
-  color: var(--link-on-dark);
+  color: var(--hover-on-dark);
 }
 .ok {
   color: var(--signal);
