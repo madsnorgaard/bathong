@@ -51,7 +51,7 @@ useShareMeta({
   <div v-if="album">
     <section class="chapter head">
       <p class="b-kicker">
-        Album<template v-if="album.date"> · {{ formatWalkDate(album.date) }}</template>
+        Album<template v-if="album.date">, {{ formatWalkDate(album.date) }}</template>
       </p>
       <h1 class="b-display-1">{{ album.title }}</h1>
       <p v-if="album.intro" class="intro">{{ album.intro }}</p>
@@ -62,7 +62,7 @@ useShareMeta({
       </p>
       <p v-for="walk in walks" :key="walk.id" class="from-walk">
         <NuxtLink :to="walkPath(walk)" class="b-kicker">
-          From walk {{ walkNo(walk) }}, {{ formatWalkDate(walk.date) }} →
+          From walk {{ walkNo(walk) }}, {{ formatWalkDate(walk.date) }}
         </NuxtLink>
       </p>
       <ShareRow :title="album.title" />
@@ -72,7 +72,7 @@ useShareMeta({
       <AlbumRun :images="images" :credit="credit" />
     </section>
 
-    <p class="b-kicker back"><NuxtLink to="/albums">All albums →</NuxtLink></p>
+    <p class="b-kicker back"><NuxtLink to="/albums">All albums</NuxtLink></p>
   </div>
 </template>
 
@@ -98,7 +98,7 @@ useShareMeta({
   color: var(--paper);
 }
 .byline a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .from-walk {
   margin: 0;
@@ -106,20 +106,20 @@ useShareMeta({
 /* a 44px target without moving the line: block padding on an inline link
    widens what a thumb can hit and leaves the line box alone */
 .from-walk a {
-  color: var(--signal);
+  color: var(--link-on-dark);
   padding-block: var(--space-3);
 }
 .run-chapter {
   padding-top: 0;
 }
 .back {
-  padding: 0 var(--space-4) var(--space-5);
+  padding: 0 var(--gutter) var(--space-5);
 }
 .back a {
   color: var(--grey-ghost);
   padding-block: var(--space-3);
 }
 .back a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 </style>

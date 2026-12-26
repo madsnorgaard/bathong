@@ -30,7 +30,7 @@ useShareMeta({
 
 <template>
   <div class="chapter">
-    <ChapterHead title="Albums" />
+    <ChapterHead title="Albums" :level="1" />
     <p v-if="!albums.length" class="b-lede">Albums follow walks. TBC.</p>
     <div v-else class="grid">
       <NuxtLink v-for="album in albums" :key="album.id" :to="`/albums/${album.slug}`" class="card">
@@ -43,8 +43,7 @@ useShareMeta({
         />
         <h2 class="b-display-2">{{ album.title }}</h2>
         <p class="b-caption">
-          {{ album.images?.length ?? 0 }} photograph{{ (album.images?.length ?? 0) === 1 ? '' : 's' }}
-          <template v-if="album.date"> · {{ formatWalkDate(album.date) }}</template>
+          {{ album.images?.length ?? 0 }} photograph{{ (album.images?.length ?? 0) === 1 ? '' : 's' }}<template v-if="album.date">, {{ formatWalkDate(album.date) }}</template>
         </p>
       </NuxtLink>
     </div>
@@ -67,10 +66,7 @@ useShareMeta({
   margin-top: var(--space-5);
 }
 .card:hover .b-display-2 {
-  color: var(--signal);
-}
-.card-frame {
-  border: 1px solid var(--grey-line);
+  color: var(--link-on-dark);
 }
 @media (max-width: 840px) {
   .grid {

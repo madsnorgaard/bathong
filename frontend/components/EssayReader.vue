@@ -388,7 +388,7 @@ function onKeydown(e: KeyboardEvent) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-3);
   align-items: end;
-  padding: 0 var(--space-4);
+  padding: 0 var(--gutter);
 }
 .pair-half {
   margin: 0;
@@ -404,7 +404,7 @@ function onKeydown(e: KeyboardEvent) {
 .text-unit {
   max-width: 62ch;
   margin: 0 auto;
-  padding: 0 var(--space-4);
+  padding: 0 var(--gutter);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -412,6 +412,12 @@ function onKeydown(e: KeyboardEvent) {
   font-size: var(--text-lede);
 }
 @media (max-width: 840px) {
+  /* the photograph runs to the edges of a phone; its label does not */
+  .frame-unit .capsule {
+    width: 100%;
+    min-width: 0;
+    padding-inline: var(--gutter);
+  }
   .pair-unit {
     grid-template-columns: minmax(0, 1fr);
   }

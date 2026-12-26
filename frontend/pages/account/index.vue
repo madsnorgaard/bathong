@@ -100,7 +100,7 @@ async function signOut() {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead title="Desk" />
+    <ChapterHead title="Desk" :level="1" />
     <AccountNav />
 
     <section v-if="user" class="card-block">
@@ -116,16 +116,16 @@ async function signOut() {
       <dl class="facts b-caption">
         <div><dt>Signed in as</dt><dd>{{ user.email }}</dd></div>
         <div v-if="status === 'active' && user.membershipExpires"><dt>Runs until</dt><dd>{{ formatWalkDate(user.membershipExpires) }}</dd></div>
-        <div v-else-if="status === 'lapsed'"><dt>Membership</dt><dd>Lapsed. <NuxtLink to="/account/join">Renew →</NuxtLink></dd></div>
+        <div v-else-if="status === 'lapsed'"><dt>Membership</dt><dd>Lapsed. <NuxtLink to="/account/join">Renew</NuxtLink></dd></div>
       </dl>
       <p v-if="profile?.slug && profile.onRoster" class="b-caption">
-        <NuxtLink :to="`/photographers/${profile.slug}`">Your public page →</NuxtLink>
+        <NuxtLink :to="`/photographers/${profile.slug}`">Your public page</NuxtLink>
       </p>
     </section>
 
     <!-- the next walk, one CTA -->
     <EventBlock v-if="nextWalk" :walk="nextWalk" class="next-walk">
-      <BButton :to="walkPath(nextWalk)" variant="ghost">Reserve a place →</BButton>
+      <BButton :to="walkPath(nextWalk)" variant="ghost">Reserve a place</BButton>
     </EventBlock>
 
     <section class="list">
@@ -146,7 +146,7 @@ async function signOut() {
     <section class="list">
       <h3 class="b-kicker">Photocall entries</h3>
       <p v-if="!submissions.length" class="b-caption muted">
-        Nothing yet. The next open call is on <NuxtLink to="/photocalls">Photocalls →</NuxtLink>
+        Nothing yet. The next open call is on <NuxtLink to="/photocalls">Photocalls</NuxtLink>
       </p>
       <ul v-else class="b-ruled">
         <li v-for="s in submissions" :key="s.id">
@@ -156,8 +156,7 @@ async function signOut() {
           </div>
           <p v-if="s.title">{{ s.title }}</p>
           <p class="b-caption muted">
-            {{ s.images?.length ?? 0 }} frame{{ (s.images?.length ?? 0) === 1 ? '' : 's' }}
-            <template v-if="s.createdAt"> · {{ formatWalkDate(s.createdAt) }}</template>
+            {{ s.images?.length ?? 0 }} frame{{ (s.images?.length ?? 0) === 1 ? '' : 's' }}<template v-if="s.createdAt">, {{ formatWalkDate(s.createdAt) }}</template>
           </p>
           <div v-if="s.reviewNotes" class="notes">
             <p class="b-kicker">The response</p>
@@ -176,24 +175,23 @@ async function signOut() {
       <h3 class="b-kicker">Your work</h3>
       <FeedGrid :frames="frames as never" />
       <p v-if="profile?.slug" class="b-caption">
-        <NuxtLink :to="`/archive?photographer=${encodeURIComponent(profile.slug)}`">All your frames in the archive →</NuxtLink>
+        <NuxtLink :to="`/archive?photographer=${encodeURIComponent(profile.slug)}`">All your frames in the archive</NuxtLink>
       </p>
     </section>
 
     <section class="list">
       <h3 class="b-kicker">Payments</h3>
       <p v-if="!orders.length" class="b-caption muted">
-        No payments yet.<template v-if="status !== 'active'"> <NuxtLink to="/account/join">Join →</NuxtLink></template>
+        No payments yet.<template v-if="status !== 'active'"> <NuxtLink to="/account/join">Join</NuxtLink></template>
       </p>
       <ul v-else class="b-ruled">
         <li v-for="o in orders" :key="o.id">
           <div class="row">
-            <span class="b-kicker">{{ o.reference }} · {{ planLabel(o.plan) }}</span>
+            <span class="b-kicker">{{ o.reference }}, {{ planLabel(o.plan) }}</span>
             <BTag>{{ ORDER_STATUS[o.status] ?? o.status }}</BTag>
           </div>
           <p class="b-caption muted">
-            {{ formatPrice(o.amount) }}<template v-if="o.paidAt"> · paid {{ formatWalkDate(o.paidAt) }}</template>
-            <template v-else-if="o.status === 'pending'"> · <NuxtLink to="/account/join">How to pay →</NuxtLink></template>
+            {{ formatPrice(o.amount) }}<template v-if="o.paidAt">, paid {{ formatWalkDate(o.paidAt) }}</template><template v-else-if="o.status === 'pending'">, <NuxtLink to="/account/join">How to pay</NuxtLink></template>
           </p>
         </li>
       </ul>
@@ -201,7 +199,7 @@ async function signOut() {
 
     <p class="actions">
       <BButton variant="ghost" size="sm" :disabled="signingOut" @click="signOut">
-        {{ signingOut ? 'Signing out...' : 'Sign out →' }}
+        {{ signingOut ? 'Signing out...' : 'Sign out' }}
       </BButton>
     </p>
   </div>
@@ -234,7 +232,7 @@ async function signOut() {
 }
 .facts a,
 .b-caption a {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .next-walk {
   margin: 0 calc(-1 * var(--space-4));
@@ -254,7 +252,7 @@ async function signOut() {
   color: var(--paper);
 }
 .row a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .notes {
   border-left: 2px solid var(--jacaranda);

@@ -62,23 +62,23 @@ function contactParts(person: Person): [string, string] {
     <section class="chapter word">
       <DictionaryCard
         v-if="senses.length"
+        heading
         :headword="manifesto?.headword ?? 'ba·thong'"
         :senses="senses"
       />
-      <div v-reveal class="manifesto">
+      <div class="manifesto">
         <p v-for="(para, i) in manifestoParagraphs" :key="i" class="b-lede">{{ para }}</p>
       </div>
     </section>
 
     <!-- the directors -->
-    <section v-reveal class="chapter">
+    <section class="chapter">
       <ChapterHead title="The founding circle" />
       <div class="people">
         <article
-          v-for="(person, i) in directors"
+          v-for="person in directors"
           :key="person.id"
           class="person"
-          :class="{ dropped: i % 2 === 1 }"
         >
           <BFrame
             :src="mediaSrc(person.portrait as never)"
@@ -102,7 +102,7 @@ function contactParts(person: Person): [string, string] {
     </section>
 
     <!-- membership: the paper chapter -->
-    <section id="membership" v-reveal class="chapter chapter--paper">
+    <section id="membership" class="chapter chapter--paper membership">
       <ChapterHead title="Membership" />
       <ul class="b-ruled benefits">
         <li v-for="(benefit, i) in benefits" :key="i">
@@ -112,7 +112,8 @@ function contactParts(person: Person): [string, string] {
           </div>
         </li>
       </ul>
-      <!-- the fee: three numbers as rows, the kicker under them -->
+      <!-- what it costs, beside what it is -->
+      <div class="terms">
       <div class="fee" aria-label="The fee">
         <p class="b-kicker fee-head">One membership, one price</p>
         <dl class="fee-rows">
@@ -137,18 +138,19 @@ function contactParts(person: Person): [string, string] {
         <p class="apply">
           Anyone can join. An account is free; membership is a plan and a card.
         </p>
-        <BButton v-if="joinExternal" :href="joinExternal" variant="signal">Join →</BButton>
-        <BButton v-else :to="joinTo" variant="signal">Join →</BButton>
+        <BButton v-if="joinExternal" :href="joinExternal" variant="signal">Join</BButton>
+        <BButton v-else :to="joinTo" variant="signal">Join</BButton>
       </div>
 
       <!-- the open door, on its own -->
       <aside v-if="membership?.openDoorNote" class="open-door">
         <p>{{ membership.openDoorNote }}</p>
       </aside>
+      </div>
     </section>
 
     <!-- the record -->
-    <section v-reveal class="chapter">
+    <section class="chapter">
       <ChapterHead title="On the record" />
       <p class="b-lede npc">
         Bathong. Collective is registering as a non-profit company (NPC) in South Africa.
@@ -169,6 +171,20 @@ function contactParts(person: Person): [string, string] {
   .word {
     grid-template-columns: 1fr;
   }
+}
+/* the word is the page's headline: set as large as the column takes */
+.word :deep(.b-dict) {
+  font-size: 1rem;
+  padding: clamp(24px, 3vw, 48px);
+}
+.word :deep(.entry) {
+  font-size: clamp(2.75rem, 7.4vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-4);
+}
+.word :deep(.senses) {
+  margin-top: var(--space-4);
 }
 .manifesto {
   display: flex;
@@ -193,17 +209,13 @@ function contactParts(person: Person): [string, string] {
   /* the mono address never widens its column past its share of the grid */
   min-width: 0;
 }
-.person.dropped {
-  margin-top: var(--space-5);
-}
 .person .b-display-2 {
   overflow-wrap: break-word;
 }
-.portrait {
-  border: 1px solid var(--grey-line);
-}
 .contact {
-  color: var(--signal);
+  text-decoration: underline var(--jacaranda) 2px;
+  text-underline-offset: 0.3em;
+  color: var(--link-on-dark);
   overflow-wrap: anywhere; /* the backstop: a long domain wraps, never overflows */
 }
 /* on a phone the two columns are narrow: the furniture tightens to fit them */
@@ -211,29 +223,26 @@ function contactParts(person: Person): [string, string] {
   .people {
     gap: var(--space-3);
   }
-  .person.dropped {
-    margin-top: var(--space-4);
-  }
-  .contact {
-    letter-spacing: 0.06em;
-  }
 }
 .name-link {
   color: inherit;
 }
 .name-link:hover .b-display-2 {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
-.benefits {
-  max-width: 44rem;
+.membership {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 var(--space-6);
+  align-items: start;
+}
+.membership > :deep(.chapter-head) {
+  grid-column: 1 / -1;
 }
 /* the fee block: ruled rows on paper, the amount in display type */
-.fee {
-  margin-top: var(--space-5);
-  max-width: 44rem;
-}
+
 .fee-head {
-  color: var(--text-meta);
+  color: var(--grey-ink);
   margin-bottom: var(--space-3);
 }
 .fee-rows {
@@ -254,7 +263,7 @@ function contactParts(person: Person): [string, string] {
   padding-left: var(--space-3);
 }
 .fee-rows dt {
-  color: var(--text-meta);
+  color: var(--grey-ink);
 }
 .fee-rows dd {
   margin: var(--space-1) 0 0;
@@ -270,11 +279,11 @@ function contactParts(person: Person): [string, string] {
   text-transform: uppercase;
 }
 .fee-rows small {
-  color: var(--text-meta);
+  color: var(--grey-ink);
 }
 .note {
   margin-top: var(--space-3);
-  color: var(--text-meta);
+  color: var(--grey-ink);
   max-width: 62ch;
 }
 .join {
@@ -296,6 +305,10 @@ function contactParts(person: Person): [string, string] {
   margin: 0;
 }
 @media (max-width: 840px) {
+  .membership {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-5);
+  }
   .fee-rows {
     grid-template-columns: 1fr;
   }

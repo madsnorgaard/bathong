@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Footer on ink: wordmark, the site links the header has no room for,
- * contact, social links as mono text (no icon set by design), the NPC line.
+ * contact, social links as words (no icon set by design), the NPC line.
  * Data from the site-settings global.
  */
 interface SiteSettings {
@@ -38,27 +38,16 @@ const year = new Date().getFullYear()
 <template>
   <footer class="footer on-ink">
     <div class="footer-inner">
-      <Wordmark />
-      <div class="cols">
-        <nav class="col" aria-label="Site">
-          <p class="b-caption">The site</p>
-          <NuxtLink v-for="link in siteLinks" :key="link.to" :to="link.to" class="b-kicker">{{ link.label }} →</NuxtLink>
-        </nav>
-        <div class="col">
-          <p class="b-caption">Contact</p>
-          <a v-if="email" :href="`mailto:${email}`" class="b-kicker">{{ email }}</a>
-          <p v-else class="b-kicker">hello@ · TBC</p>
-        </div>
-        <div v-if="socials.length" class="col">
-          <p class="b-caption">Elsewhere</p>
-          <a v-for="s in socials" :key="s.label" :href="s.href" class="b-kicker" rel="noopener">
-            {{ s.label }} →
-          </a>
-        </div>
-        <div class="col">
-          <p class="b-caption">The collective</p>
-          <p class="npc b-kicker">Bathong. Collective NPC · Pretoria</p>
-        </div>
+      <div class="who">
+        <Wordmark />
+        <p class="b-caption">Bathong. Collective NPC, Pretoria</p>
+      </div>
+      <nav class="col" aria-label="Site">
+        <NuxtLink v-for="link in siteLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
+      </nav>
+      <div class="col">
+        <a v-if="email" :href="`mailto:${email}`">{{ email }}</a>
+        <a v-for="s in socials" :key="s.label" :href="s.href" rel="noopener">{{ s.label }}</a>
       </div>
       <p class="legal b-caption">© {{ year }} Bathong. Collective. Photographers keep their copyright. Always.</p>
     </div>
@@ -67,53 +56,61 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .footer {
-  border-top: var(--border-frame);
-  margin-top: var(--space-6);
+  border-top: var(--hairline);
 }
 .footer-inner {
-  padding: var(--space-6) var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-.footer-inner :deep(.b-mark) {
-  font-size: 2.2rem;
-  color: var(--paper); /* the mark is paper on ink; .on-ink a would turn it signal */
-}
-.footer-inner :deep(.b-mark:hover) {
-  color: var(--paper);
-}
-.cols {
+  padding: var(--space-5) var(--gutter);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-5) var(--space-4);
+  align-items: start;
 }
-.col {
+.who {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
-.col a {
+.who :deep(.b-mark) {
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
   color: var(--paper);
+  align-self: flex-start;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.col a {
+  color: var(--grey-fog);
 }
 .col a:hover {
-  color: var(--signal);
+  color: var(--paper);
+  text-decoration: underline var(--jacaranda) 2px;
+  text-underline-offset: 0.3em;
 }
 .legal {
-  border-top: var(--hairline);
-  padding-top: var(--space-3);
+  grid-column: 1 / -1;
 }
-/* under a thumb every link is a 44px target (W7). Each takes half the
-   column gap back on either side, so the rows meet and nothing else moves. */
+@media (max-width: 840px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+  .who {
+    grid-column: 1 / -1;
+  }
+}
+/* under a thumb every link is a 44px target (W7) */
 @media (max-width: 840px), (pointer: coarse) {
-  .footer-inner :deep(.b-mark),
+  .who :deep(.b-mark),
   .col a {
     min-height: 44px;
     display: flex;
     align-items: center;
   }
-  .col a {
-    margin-block: calc(-1 * var(--space-1));
+  .col {
+    gap: 0;
   }
 }
 </style>

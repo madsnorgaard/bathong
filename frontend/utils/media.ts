@@ -55,3 +55,9 @@ export function frameCredit(frame: CmsFrame): string {
   if (p && typeof p === 'object' && p.name) return p.name
   return 'Bathong. Collective'
 }
+
+/** Width over height, so a photograph can hold its own shape before it arrives. */
+export function mediaAspect(media: unknown): number {
+  const m = media as { width?: number | null; height?: number | null } | null
+  return m && typeof m === 'object' && m.width && m.height ? m.width / m.height : 1.5
+}

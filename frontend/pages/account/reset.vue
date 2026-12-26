@@ -41,10 +41,10 @@ async function submit() {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead title="New password" />
+    <ChapterHead title="New password" :level="1" />
     <div v-if="!token" class="account-form">
       <p>This link is missing its token. Open the link from the email again, or ask for a new one.</p>
-      <p class="b-caption"><NuxtLink to="/account/forgot">Send a new link →</NuxtLink></p>
+      <p class="b-caption"><NuxtLink to="/account/forgot">Send a new link</NuxtLink></p>
     </div>
     <form v-else class="account-form" novalidate @submit.prevent="submit">
       <BField
@@ -67,7 +67,7 @@ async function submit() {
       />
       <p v-if="errorMessage" class="b-caption error" role="alert">{{ errorMessage }}</p>
       <BButton type="submit" variant="ghost" :disabled="!canSend">
-        {{ pending ? 'Saving...' : 'Set the password →' }}
+        {{ pending ? 'Saving...' : 'Set the password' }}
       </BButton>
     </form>
   </div>
@@ -84,12 +84,12 @@ async function submit() {
   max-width: 28rem;
 }
 .error {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .b-caption a {
   color: var(--grey-fog);
 }
 .b-caption a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 </style>

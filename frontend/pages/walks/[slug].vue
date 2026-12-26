@@ -85,7 +85,7 @@ useShareMeta({
     <!-- the record: walked -->
     <template v-if="past">
       <section class="chapter head">
-        <p class="b-kicker">Walk · {{ walkNo(walk) }} · walked</p>
+        <p class="b-kicker">Walk {{ walkNo(walk) }}, walked</p>
         <h1 class="b-display-1">{{ walk.title }}</h1>
         <dl class="facts b-caption">
           <div><dt>Date</dt><dd>{{ formatWalkDate(walk.date) }}</dd></div>
@@ -107,7 +107,7 @@ useShareMeta({
       </section>
 
       <!-- the album leads the record: the walk as it was lived, before the route -->
-      <section v-if="albums.length" v-reveal class="chapter">
+      <section v-if="albums.length" class="chapter">
         <ChapterHead title="Albums" />
         <div class="album-grid">
           <NuxtLink v-for="album in albums" :key="album.id" :to="`/albums/${album.slug}`" class="card">
@@ -120,12 +120,12 @@ useShareMeta({
             />
             <h3 class="b-display-2">{{ album.title }}</h3>
             <!-- whose gallery this is: one walk carries a gallery per member -->
-            <p class="b-caption">{{ albumCredit(album) }} · {{ album.images?.length ?? 0 }} photographs<template v-if="album.date"> · {{ formatWalkDate(album.date) }}</template></p>
+            <p class="b-caption">{{ albumCredit(album) }}, {{ album.images?.length ?? 0 }} photographs<template v-if="album.date">, {{ formatWalkDate(album.date) }}</template></p>
           </NuxtLink>
         </div>
       </section>
 
-      <section v-if="essays.length" v-reveal class="chapter">
+      <section v-if="essays.length" class="chapter">
         <ChapterHead title="Essays" />
         <div class="essay-grid">
           <NuxtLink v-for="essay in essays" :key="essay.id" :to="`/stories/${essay.slug}`" class="card">
@@ -135,7 +135,7 @@ useShareMeta({
         </div>
       </section>
 
-      <section v-if="frames.length" v-reveal class="chapter">
+      <section v-if="frames.length" class="chapter">
         <ChapterHead title="Frames" />
         <!-- the contact sheet run: natural ratios, never cropped, every cell credited -->
         <div class="sheet">
@@ -150,16 +150,16 @@ useShareMeta({
               :img-attrs="{ class: 'sheet-img' }"
             />
             <figcaption class="b-caption">
-              {{ String(i + 1).padStart(2, '0') }} · <span class="b-credit">{{ frameCredit(frame) }}</span>
+              {{ String(i + 1).padStart(2, '0') }}, <span class="b-credit">{{ frameCredit(frame) }}</span>
             </figcaption>
           </figure>
         </div>
         <NuxtLink :to="`/archive?walk=${encodeURIComponent(walk.slug ?? '')}`" class="b-kicker more">
-          All frames from this walk →
+          All frames from this walk
         </NuxtLink>
       </section>
 
-      <section v-if="routeGeo" v-reveal class="chapter">
+      <section v-if="routeGeo" class="chapter">
         <ChapterHead title="The route" />
         <RouteMap :route="routeGeo" :meeting-point="walk.meetingPoint" />
       </section>
@@ -172,8 +172,8 @@ useShareMeta({
     <!-- the event: still to come, or walking now -->
     <template v-else>
       <EventBlock :walk="walk">
-        <BButton v-if="rsvpOpen" href="#rsvp" variant="ghost">Reserve a place →</BButton>
-        <BButton v-else-if="walk.bookingUrl" :href="walk.bookingUrl" variant="ghost">Reserve a place →</BButton>
+        <BButton v-if="rsvpOpen" href="#rsvp" variant="ghost">Reserve a place</BButton>
+        <BButton v-else-if="walk.bookingUrl" :href="walk.bookingUrl" variant="ghost">Reserve a place</BButton>
         <p v-else class="b-caption">Bookings closed</p>
       </EventBlock>
 
@@ -181,18 +181,18 @@ useShareMeta({
         <ShareRow :title="walk.title" />
       </section>
 
-      <section v-if="routeGeo" v-reveal class="chapter">
+      <section v-if="routeGeo" class="chapter">
         <ChapterHead title="The route" />
         <RouteMap :route="routeGeo" :meeting-point="walk.meetingPoint" />
       </section>
 
-      <section v-if="rsvpOpen" id="rsvp" v-reveal class="chapter">
+      <section v-if="rsvpOpen" id="rsvp" class="chapter">
         <ChapterHead title="Reserve a place" />
         <RsvpForm :walk-id="walk.id" />
       </section>
     </template>
 
-    <p class="b-kicker back"><NuxtLink to="/walks">All walks →</NuxtLink></p>
+    <p class="b-kicker back"><NuxtLink to="/walks">All walks</NuxtLink></p>
   </div>
 </template>
 
@@ -223,7 +223,7 @@ useShareMeta({
   color: var(--paper);
 }
 .facts a {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .share {
   padding-top: var(--space-4);
@@ -246,10 +246,7 @@ useShareMeta({
   gap: var(--space-2);
 }
 .card:hover .b-display-2 {
-  color: var(--signal);
-}
-.card-frame {
-  border: 1px solid var(--grey-line);
+  color: var(--link-on-dark);
 }
 .sheet {
   display: flex;
@@ -274,16 +271,16 @@ useShareMeta({
 .more {
   display: inline-block;
   margin-top: var(--space-4);
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .back {
-  padding: 0 var(--space-4) var(--space-5);
+  padding: 0 var(--gutter) var(--space-5);
 }
 .back a {
   color: var(--grey-ghost);
 }
 .back a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 @media (max-width: 840px) {
   .essay-grid,

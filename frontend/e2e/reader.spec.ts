@@ -142,7 +142,7 @@ test('the end is a door, never a grid: credit and one onward link', async ({ pag
   // photographer, the walk it came from, the next essay: still a door
   expect(count, 'a door, not a grid').toBeLessThanOrEqual(3)
   await expect(door.locator('img')).toHaveCount(0)
-  await expect(door.getByRole('link', { name: /From walk № \d{3}, .+ →/ })).toHaveAttribute(
+  await expect(door.getByRole('link', { name: /From walk № \d{3}, .+/ })).toHaveAttribute(
     'href',
     '/walks/demo-past-walk',
   )

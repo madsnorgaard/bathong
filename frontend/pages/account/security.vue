@@ -158,12 +158,12 @@ async function submitDelete() {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead title="Security" />
+    <ChapterHead title="Security" :level="1" />
 
     <section v-if="closed" class="account-form">
       <p class="b-lede">Your account is closed.</p>
       <p>Your details are deleted. Work you published stays on the site with your name on it, as agreed when you published.</p>
-      <BButton to="/" variant="ghost">Back to the site →</BButton>
+      <BButton to="/" variant="ghost">Back to the site</BButton>
     </section>
 
     <template v-else>
@@ -185,7 +185,7 @@ async function submitDelete() {
         <p v-if="pwError" class="b-caption error" role="alert">{{ pwError }}</p>
         <p v-else-if="pwDone" class="b-caption ok" role="status">Changed. Other devices were signed out.</p>
         <BButton type="submit" variant="ghost" :disabled="pwBusy || !current || !next || Boolean(nextProblem)">
-          {{ pwBusy ? 'Changing...' : 'Change password →' }}
+          {{ pwBusy ? 'Changing...' : 'Change password' }}
         </BButton>
       </form>
 
@@ -204,7 +204,7 @@ async function submitDelete() {
           <button type="button" class="linkish" :disabled="cancelling" @click="cancelPending">Cancel it</button>
         </p>
         <BButton type="submit" variant="ghost" :disabled="emBusy || !newEmail || !emailPassword">
-          {{ emBusy ? 'One moment...' : 'Change email →' }}
+          {{ emBusy ? 'One moment...' : 'Change email' }}
         </BButton>
       </form>
 
@@ -213,7 +213,7 @@ async function submitDelete() {
         <ul class="b-ruled devices">
           <li v-for="s in devices" :key="s.id" class="device">
             <span class="b-caption">
-              {{ isCurrent(s) ? 'This device' : 'Another device' }} · signed in {{ when(s.createdAt) }}
+              {{ isCurrent(s) ? 'This device' : 'Another device' }}, signed in {{ when(s.createdAt) }}
             </span>
             <BButton
               v-if="!isCurrent(s)"
@@ -228,7 +228,7 @@ async function submitDelete() {
         </ul>
         <p v-if="devError" class="b-caption error" role="alert">{{ devError }}</p>
         <BButton variant="ghost" :disabled="leaving" @click="everywhere">
-          {{ leaving ? 'Signing out...' : 'Sign out everywhere →' }}
+          {{ leaving ? 'Signing out...' : 'Sign out everywhere' }}
         </BButton>
       </section>
 
@@ -243,7 +243,7 @@ async function submitDelete() {
         <p v-if="delError" class="b-caption error" role="alert">{{ delError }}</p>
         <p v-else-if="delArmed" class="b-caption" role="status">Are you sure? This cannot be undone.</p>
         <BButton type="submit" variant="signal" :disabled="delBusy || !delPassword">
-          {{ delBusy ? 'Closing...' : delArmed ? 'Yes, delete my account →' : 'Delete my account →' }}
+          {{ delBusy ? 'Closing...' : delArmed ? 'Yes, delete my account' : 'Delete my account' }}
         </BButton>
       </form>
     </template>
@@ -281,7 +281,7 @@ async function submitDelete() {
   min-height: 44px;
 }
 .ok {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .linkish {
   background: none;
@@ -295,10 +295,10 @@ async function submitDelete() {
   min-height: 44px;
 }
 .linkish:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .error {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .muted {
   color: var(--grey-ghost);

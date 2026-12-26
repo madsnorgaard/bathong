@@ -170,11 +170,11 @@ function submit() {
       </div>
 
       <BButton type="submit" :disabled="!canSend">
-        {{ uploading ? `Sending ${uploadPct}%` : 'Send it - Bathong! →' }}
+        {{ uploading ? `Sending ${uploadPct}%` : 'Send it - Bathong!' }}
       </BButton>
       <p class="b-caption popia">
         Your name, email and frames are stored to run this call, visible to the editorial team
-        only until published with your credit, and deleted on request. <NuxtLink to="/privacy">Privacy →</NuxtLink>
+        only until published with your credit, and deleted on request. <NuxtLink to="/privacy">Privacy</NuxtLink>
       </p>
     </form>
   </div>
@@ -222,7 +222,7 @@ function submit() {
 .remove {
   background: none;
   border: 0;
-  color: var(--signal);
+  color: var(--link-on-dark);
   cursor: pointer;
   margin-left: var(--space-2);
   min-height: 44px;
@@ -258,7 +258,7 @@ function submit() {
   overflow: hidden;
 }
 .error {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 /* the upload state is a rule, like the reader's counter */
 .progress {

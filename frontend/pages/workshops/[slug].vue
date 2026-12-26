@@ -96,7 +96,7 @@ useShareMeta({
     <!-- the record: held -->
     <template v-if="past">
       <section class="chapter head">
-        <p class="b-kicker">Workshop · {{ workshopNo(workshop) }} · held</p>
+        <p class="b-kicker">Workshop {{ workshopNo(workshop) }}, held</p>
         <h1 class="b-display-1">{{ workshop.title }}</h1>
         <dl class="facts b-caption">
           <div><dt>Date</dt><dd>{{ formatWalkDate(workshop.date) }}</dd></div>
@@ -121,13 +121,13 @@ useShareMeta({
         <ShareRow :title="workshop.title" />
       </section>
 
-      <section v-if="invite" v-reveal class="chapter">
+      <section v-if="invite" class="chapter">
         <ChapterHead title="The invite" />
         <WorkshopInvite :media="invite" :title="workshop.title" />
       </section>
 
       <!-- the galleries are the record: what the workshop made -->
-      <section v-if="albums.length" v-reveal class="chapter">
+      <section v-if="albums.length" class="chapter">
         <ChapterHead title="Albums" />
         <div class="album-grid">
           <NuxtLink v-for="album in albums" :key="album.id" :to="`/albums/${album.slug}`" class="card">
@@ -140,7 +140,7 @@ useShareMeta({
             />
             <h3 class="b-display-2">{{ album.title }}</h3>
             <!-- whose gallery this is: a workshop carries a gallery per member -->
-            <p class="b-caption">{{ albumCredit(album) }} · {{ album.images?.length ?? 0 }} photographs<template v-if="album.date"> · {{ formatWalkDate(album.date) }}</template></p>
+            <p class="b-caption">{{ albumCredit(album) }}, {{ album.images?.length ?? 0 }} photographs<template v-if="album.date">, {{ formatWalkDate(album.date) }}</template></p>
           </NuxtLink>
         </div>
       </section>
@@ -153,17 +153,17 @@ useShareMeta({
     <!-- the event: still to come, or happening now -->
     <template v-else>
       <EventBlock :walk="plate" kind="workshop">
-        <BButton v-if="rsvpOpen" href="#rsvp" variant="ghost">Reserve a place →</BButton>
-        <BButton v-else-if="workshop.bookingUrl" :href="workshop.bookingUrl" variant="ghost">Reserve a place →</BButton>
+        <BButton v-if="rsvpOpen" href="#rsvp" variant="ghost">Reserve a place</BButton>
+        <BButton v-else-if="workshop.bookingUrl" :href="workshop.bookingUrl" variant="ghost">Reserve a place</BButton>
         <p v-else class="b-caption">Bookings closed</p>
       </EventBlock>
 
-      <section v-if="invite" v-reveal class="chapter">
+      <section v-if="invite" class="chapter">
         <ChapterHead title="The invite" />
         <WorkshopInvite :media="invite" :title="workshop.title" />
       </section>
 
-      <section v-if="practicalLines.length || partners.length || contact || facilitators.length" v-reveal class="chapter chapter--paper">
+      <section v-if="practicalLines.length || partners.length || contact || facilitators.length" class="chapter chapter--paper">
         <ChapterHead title="What to know" />
         <div class="what">
           <p v-for="(line, i) in practicalLines" :key="i" class="b-lede">{{ line }}</p>
@@ -188,13 +188,13 @@ useShareMeta({
         <ShareRow :title="workshop.title" />
       </section>
 
-      <section v-if="rsvpOpen" id="rsvp" v-reveal class="chapter">
+      <section v-if="rsvpOpen" id="rsvp" class="chapter">
         <ChapterHead title="Reserve a place" />
         <RsvpForm :workshop-id="workshop.id" />
       </section>
     </template>
 
-    <p class="b-kicker back"><NuxtLink to="/workshops">All workshops →</NuxtLink></p>
+    <p class="b-kicker back"><NuxtLink to="/workshops">All workshops</NuxtLink></p>
   </div>
 </template>
 
@@ -225,7 +225,7 @@ useShareMeta({
   color: var(--paper);
 }
 .facts a {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .share {
   padding-top: var(--space-4);
@@ -249,19 +249,16 @@ useShareMeta({
   gap: var(--space-2);
 }
 .card:hover .b-display-2 {
-  color: var(--signal);
-}
-.card-frame {
-  border: 1px solid var(--grey-line);
+  color: var(--link-on-dark);
 }
 .back {
-  padding: 0 var(--space-4) var(--space-5);
+  padding: 0 var(--gutter) var(--space-5);
 }
 .back a {
   color: var(--grey-ghost);
 }
 .back a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 @media (max-width: 840px) {
   .album-grid {

@@ -31,17 +31,16 @@ const email = computed(() =>
     <div class="meta">
       <!-- the member number, and the city only when the photographer names one -->
       <p v-if="person.memberNumber || person.basedIn" class="b-kicker line">
-        <template v-if="person.memberNumber">Member № {{ String(person.memberNumber).padStart(4, '0') }}</template>
-        <template v-if="person.memberNumber && person.basedIn"> · </template>
+        <template v-if="person.memberNumber">Member № {{ String(person.memberNumber).padStart(4, '0') }}</template><template v-if="person.memberNumber && person.basedIn">, </template>
         <template v-if="person.basedIn">{{ person.basedIn }}</template>
       </p>
       <h1 class="b-display-1">{{ person.name }}</h1>
       <p v-if="person.roleTitle" class="b-caption">{{ person.roleTitle }}</p>
       <p v-for="(para, i) in bio" :key="i" class="bio">{{ para }}</p>
       <div class="links b-kicker">
-        <a v-if="email" :href="`mailto:${email}`">Contact →</a>
-        <a v-if="instagram" :href="instagram" rel="noopener">Instagram →</a>
-        <a v-if="website" :href="website" rel="noopener">Website →</a>
+        <a v-if="email" :href="`mailto:${email}`">Contact</a>
+        <a v-if="instagram" :href="instagram" rel="noopener">Instagram</a>
+        <a v-if="website" :href="website" rel="noopener">Website</a>
       </div>
     </div>
   </header>
@@ -53,9 +52,6 @@ const email = computed(() =>
   grid-template-columns: 30% 1fr;
   gap: var(--space-5);
   align-items: start;
-}
-.portrait {
-  border: 1px solid var(--grey-line);
 }
 .meta {
   display: flex;
@@ -75,7 +71,7 @@ const email = computed(() =>
   margin-top: var(--space-2);
 }
 .links a {
-  color: var(--signal);
+  color: var(--link-on-dark);
   min-height: 44px;
   display: inline-flex;
   align-items: center;

@@ -46,10 +46,10 @@ async function copy() {
 <template>
   <nav class="share-row b-kicker" :aria-label="label">
     <span class="share-label">{{ label }}</span>
-    <a :href="links.whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp →</a>
-    <a :href="links.email">Email →</a>
+    <a :href="links.whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a :href="links.email">Email</a>
     <button v-if="canCopy" type="button" class="share-copy" @click="copy">
-      {{ copied ? 'Copied.' : 'Copy link →' }}
+      {{ copied ? 'Copied.' : 'Copy link' }}
     </button>
     <span class="sr-only" role="status" aria-live="polite">{{ copied ? 'Link copied.' : '' }}</span>
   </nav>
@@ -63,6 +63,13 @@ async function copy() {
   gap: var(--space-3) var(--space-4);
   color: inherit;
 }
+.share-row a,
+.share-copy {
+  color: var(--grey-fog);
+}
+.chapter--paper :is(.share-row a, .share-copy) {
+  color: var(--ink);
+}
 .share-row a {
   min-height: 44px;
   display: inline-flex;
@@ -74,16 +81,13 @@ async function copy() {
   padding: 0;
   min-height: 44px;
   font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: inherit;
   cursor: pointer;
   transition: color 0.18s ease;
 }
 /* the copy control follows whatever the plate does for links */
 .on-ink .share-copy:hover,
 .on-ink .share-copy:focus-visible {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .chapter--paper .share-copy:hover,
 .chapter--paper .share-copy:focus-visible {

@@ -30,4 +30,5 @@
   --text-link:var(--jacaranda-deep);
   --border-color:var(--ink);
   --focus-ring:var(--jacaranda);
+  --link-on-dark:var(--paper);  /* signal is a flash: hover, Join, an open call */
 }

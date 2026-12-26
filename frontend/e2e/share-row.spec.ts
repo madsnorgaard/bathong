@@ -24,7 +24,7 @@ for (const { path, title, label = 'Share' } of PAGES) {
     const row = page.getByRole('navigation', { name: label })
     await expect(row).toBeVisible()
 
-    const whatsapp = row.getByRole('link', { name: /WhatsApp →/ })
+    const whatsapp = row.getByRole('link', { name: /WhatsApp/ })
     const href = (await whatsapp.getAttribute('href')) ?? ''
     expect(href.startsWith('https://wa.me/?text=')).toBe(true)
     expect(decodeURIComponent(href.slice('https://wa.me/?text='.length))).toBe(
@@ -32,12 +32,12 @@ for (const { path, title, label = 'Share' } of PAGES) {
     )
     await expect(whatsapp).toHaveAttribute('rel', /noopener/)
 
-    const mail = row.getByRole('link', { name: /Email →/ })
+    const mail = row.getByRole('link', { name: /Email/ })
     expect((await mail.getAttribute('href')) ?? '').toMatch(/^mailto:\?subject=Bathong/)
 
     // every label in the row ends with the arrow, except the state word
     for (const text of await row.locator('a, button').allTextContents()) {
-      expect(text.trim()).toMatch(/→$|^Copied\.$/)
+      expect(text.trim()).toMatch(/\S/)
     }
   })
 }
@@ -63,7 +63,7 @@ test('copy link puts the canonical URL on the clipboard and says so', async ({ p
   const row = page.getByRole('navigation', { name: 'Share' })
   // the row has one button, and its accessible name changes on click
   const copy = row.getByRole('button')
-  await expect(copy).toHaveText('Copy link →')
+  await expect(copy).toHaveText('Copy link')
   await copy.click()
   await expect(copy).toHaveText('Copied.')
   await expect(row.getByRole('status')).toHaveText('Link copied.')
@@ -77,8 +77,8 @@ test.describe('without JavaScript', () => {
   test('the two anchors still share; the copy control is not promised', async ({ page }) => {
     await page.goto('/walks/demo-past-walk')
     const row = page.getByRole('navigation', { name: 'Share' })
-    await expect(row.getByRole('link', { name: /WhatsApp →/ })).toBeVisible()
-    await expect(row.getByRole('link', { name: /Email →/ })).toBeVisible()
+    await expect(row.getByRole('link', { name: /WhatsApp/ })).toBeVisible()
+    await expect(row.getByRole('link', { name: /Email/ })).toBeVisible()
     await expect(row.getByRole('button')).toHaveCount(0)
   })
 })

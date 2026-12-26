@@ -63,12 +63,12 @@ function thumbSrc(url: string | null): string | null {
         <input v-if="filters.walk" type="hidden" name="walk" :value="filters.walk">
         <input v-if="filters.year" type="hidden" name="year" :value="filters.year">
         <input v-if="filters.tag" type="hidden" name="tag" :value="filters.tag">
-        <BButton type="submit" variant="ghost" size="sm">Search →</BButton>
+        <BButton type="submit" variant="ghost" size="sm">Search</BButton>
       </form>
     </div>
 
     <nav v-if="facets.photographers.length" class="filters b-kicker" aria-label="Filter by photographer">
-      <NuxtLink :to="{ path: '/archive', query: archiveQuery(route.query, { photographer: undefined }) }" :class="{ active: !filters.photographer }" :aria-current="!filters.photographer ? 'true' : undefined">all</NuxtLink>
+      <NuxtLink :to="{ path: '/archive', query: archiveQuery(route.query, { photographer: undefined }) }" :class="{ active: !filters.photographer }" :aria-current="!filters.photographer ? 'true' : undefined">All</NuxtLink>
       <NuxtLink
         v-for="p in facets.photographers"
         :key="p.slug"
@@ -87,7 +87,7 @@ function thumbSrc(url: string | null): string | null {
         :class="{ active: filters.walk === w.slug }"
         :aria-current="filters.walk === w.slug ? 'true' : undefined"
       >
-        {{ walkNumber(w.number ?? 1) }} · {{ w.title }}
+        {{ walkNumber(w.number ?? 1) }}, {{ w.title }}
       </NuxtLink>
     </nav>
     <nav v-if="facets.years.length > 1 || filters.year" class="filters b-kicker" aria-label="Filter by year">
@@ -115,7 +115,7 @@ function thumbSrc(url: string | null): string | null {
 
     <!-- a filter changes the shelf without a page load: the new count is said, not only shown -->
     <p class="count b-caption">
-      <span role="status">{{ totalDocs }} frame{{ totalDocs === 1 ? '' : 's' }}</span><template v-if="hasFilters"> · <NuxtLink to="/archive">clear filters</NuxtLink></template>
+      <span role="status">{{ totalDocs }} frame{{ totalDocs === 1 ? '' : 's' }}</span><template v-if="hasFilters">, <NuxtLink to="/archive">clear filters</NuxtLink></template>
     </p>
 
     <p v-if="!docs.length" class="b-lede empty">
@@ -148,21 +148,20 @@ function thumbSrc(url: string | null): string | null {
         </p>
         <p v-if="frame.caption || frame.location || frame.year" class="b-caption meta">
           <template v-if="frame.caption">{{ frame.caption }}<br></template>
-          <template v-if="frame.location">{{ frame.location }}</template>
-          <template v-if="frame.location && frame.year"> · </template>
+          <template v-if="frame.location">{{ frame.location }}</template><template v-if="frame.location && frame.year">, </template>
           <template v-if="frame.year">{{ frame.year }}</template>
         </p>
         <p v-if="frame.walkSlug" class="b-caption meta">
-          <NuxtLink :to="`/walks/${frame.walkSlug}`">Walk {{ walkNumber(frame.walkNumber ?? 1) }} →</NuxtLink>
+          <NuxtLink :to="`/walks/${frame.walkSlug}`">Walk {{ walkNumber(frame.walkNumber ?? 1) }}</NuxtLink>
         </p>
       </article>
     </div>
 
     <nav v-if="totalPages > 1" class="pager b-kicker" aria-label="Archive pages">
-      <NuxtLink v-if="page > 1" :to="{ path: '/archive', query: archivePage(route.query, page - 1) }">← Newer</NuxtLink>
+      <NuxtLink v-if="page > 1" :to="{ path: '/archive', query: archivePage(route.query, page - 1) }">Newer</NuxtLink>
       <span v-else />
       <span class="pages">{{ page }} / {{ totalPages }}</span>
-      <NuxtLink v-if="page < totalPages" :to="{ path: '/archive', query: archivePage(route.query, page + 1) }">Older →</NuxtLink>
+      <NuxtLink v-if="page < totalPages" :to="{ path: '/archive', query: archivePage(route.query, page + 1) }">Older</NuxtLink>
       <span v-else />
     </nav>
   </div>
@@ -197,7 +196,7 @@ function thumbSrc(url: string | null): string | null {
 }
 .filters a.active,
 .filters a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .count {
   color: var(--grey-ghost);
@@ -205,30 +204,35 @@ function thumbSrc(url: string | null): string | null {
 }
 .count a,
 .empty a {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-4) var(--space-3);
+  gap: var(--space-5) var(--space-3);
 }
 .cell {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 .cell-link {
   color: inherit;
   display: block;
 }
-.cell-frame {
-  border: 1px solid var(--grey-line);
+.cell-link {
+  margin-bottom: var(--space-1);
+}
+.credit {
+  color: var(--paper);
+  font-weight: 500;
 }
 .credit a {
   color: inherit;
+  text-decoration: none;
 }
 .credit a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .meta {
   color: var(--grey-ghost);
@@ -237,7 +241,7 @@ function thumbSrc(url: string | null): string | null {
   color: inherit;
 }
 .meta a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .pager {
   display: flex;
@@ -248,7 +252,7 @@ function thumbSrc(url: string | null): string | null {
   border-top: 1px solid var(--grey-line);
 }
 .pager a {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .pages {
   color: var(--grey-ghost);

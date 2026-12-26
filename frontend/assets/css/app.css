@@ -3,10 +3,16 @@
    full-bleed chapter plates chosen per subject. */
 
 .chapter {
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-6) var(--gutter);
 }
+/* two ink chapters in a row share one gap, not two */
+.chapter:not(.chapter--paper, .chapter--signal) + .chapter:not(.chapter--paper, .chapter--signal) {
+  padding-top: 0;
+}
+/* the grain is in the paper, under the words, and never over a photograph */
 .chapter--paper {
-  background: var(--paper);
+  --link-on-dark: var(--jacaranda-deep);
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--ink);
 }
 /* grey-warm on paper is 3.05:1; grey-ink, the paper plate's other quiet
@@ -33,6 +39,19 @@
 }
 .chapter--paper a:hover {
   color: var(--ink);
+}
+.on-ink .b-btn--signal,
+.on-ink .b-btn--signal:hover {
+  color: var(--ink);
+}
+.on-ink .b-btn--signal:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.on-ink .chapter--paper .b-btn--signal:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
 .chapter--paper .b-btn--ghost {
   color: var(--ink);
@@ -98,10 +117,50 @@ main :is(a, button, input, select, textarea) {
   align-items: center;
 }
 
-/* W7: a 21/9 lead on a phone is a stripe; the lead slot crops to 4/5 */
+/* a link that stands alone is underlined in the identity colour; the flash
+   answers the pointer */
+:is(.on-ink, .chapter--paper) p:is(.b-kicker, .b-caption, .b-lede) > a,
+.text-link,
+main a.b-kicker,
+main a .b-kicker:is(.door, .open) {
+  text-decoration: underline var(--jacaranda) 2px;
+  text-underline-offset: 0.3em;
+}
+:is(.on-ink, .chapter--paper) p.b-caption > a {
+  text-decoration-thickness: 1px;
+}
+:is(.on-ink, .chapter--paper) p:is(.b-kicker, .b-caption, .b-lede) > a:hover,
+.text-link:hover,
+a:hover .text-link {
+  text-decoration-color: currentcolor;
+}
+a:hover :is(.b-display-2, .title) {
+  text-decoration: underline var(--jacaranda) 3px;
+  text-underline-offset: 0.16em;
+}
+
+/* the hang: photographs at their own shape, every row sharing one height.
+   --r is the file's width / height, --hang the height a row aims for; the row
+   grows to the edges and a lone last frame stops at the height of the screen */
+.hang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-4);
+}
+.hang > * {
+  /* grow factors that sum below 1 leave the row short, hence the 100 */
+  flex: calc(var(--r, 1.5) * 100) 1 calc(var(--r, 1.5) * var(--hang, clamp(240px, 25vw, 50vw)));
+  min-width: 0;
+  max-width: min(100%, calc(var(--r, 1.5) * 80vh));
+  margin: 0;
+}
+.hang--strip {
+  --hang: clamp(96px, 14vw, 240px);
+  gap: var(--space-4) var(--space-3);
+}
 @media (max-width: 840px) {
-  .lead-frame.b-frame--wide {
-    aspect-ratio: 4/5;
+  .hang > * {
+    max-width: 100%;
   }
 }
 

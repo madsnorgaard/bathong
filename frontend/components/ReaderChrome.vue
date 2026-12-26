@@ -42,7 +42,7 @@ const progress = computed(() =>
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--gutter);
   min-height: 44px;
 }
 /* a 44px target in the bar; the type does not move */
@@ -55,9 +55,8 @@ const progress = computed(() =>
   align-items: center;
 }
 .counter {
-  font-family: var(--font-mono);
   font-size: var(--text-caption);
-  letter-spacing: var(--track-label);
+  font-variant-numeric: tabular-nums;
   color: var(--grey-ghost);
   flex: 1;
 }
@@ -72,21 +71,21 @@ const progress = computed(() =>
   min-width: 44px;
 }
 .close:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 @media (max-width: 840px) {
   .close-word {
     display: none;
   }
 }
-/* the counter is a rule: 2px, signal on ink */
+/* the counter is a rule: 2px, the stop drawn out into a line */
 .rule {
   height: 2px;
   background: var(--grey-line);
 }
 .rule-fill {
   height: 100%;
-  background: var(--signal);
+  background: var(--jacaranda);
   transition: width 0.18s ease;
 }
 </style>

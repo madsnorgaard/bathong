@@ -31,23 +31,23 @@ async function submit() {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead title="Reset password" />
+    <ChapterHead title="Reset password" :level="1" />
     <div v-if="sent" class="account-form">
       <p class="b-lede">Sent.</p>
       <p>
         If {{ email }} has an account, a reset link is on its way. It works for one hour. No email
         within a few minutes: check spam, or write to us.
       </p>
-      <p class="b-caption"><NuxtLink to="/account/sign-in">Back to sign in →</NuxtLink></p>
+      <p class="b-caption"><NuxtLink to="/account/sign-in">Back to sign in</NuxtLink></p>
     </div>
     <form v-else class="account-form" novalidate @submit.prevent="submit">
       <p>Give us the email on the account and we send a link to set a new password.</p>
       <BField v-model="email" label="Email" name="email" type="email" required autocomplete="email" />
       <p v-if="errorMessage" class="b-caption error" role="alert">{{ errorMessage }}</p>
       <BButton type="submit" variant="ghost" :disabled="pending || !email">
-        {{ pending ? 'Sending...' : 'Send the link →' }}
+        {{ pending ? 'Sending...' : 'Send the link' }}
       </BButton>
-      <p class="b-caption"><NuxtLink to="/account/sign-in">Back to sign in →</NuxtLink></p>
+      <p class="b-caption"><NuxtLink to="/account/sign-in">Back to sign in</NuxtLink></p>
     </form>
   </div>
 </template>
@@ -63,12 +63,12 @@ async function submit() {
   max-width: 28rem;
 }
 .error {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .b-caption a {
   color: var(--grey-fog);
 }
 .b-caption a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 </style>

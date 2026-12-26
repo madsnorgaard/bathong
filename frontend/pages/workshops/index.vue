@@ -88,20 +88,20 @@ useShareMeta({
   <div>
     <template v-if="nextWorkshop && plate">
       <EventBlock :walk="plate" kind="workshop">
-        <BButton v-if="rsvpOpen" href="#rsvp" variant="ghost">Reserve a place →</BButton>
+        <BButton v-if="rsvpOpen" href="#rsvp" variant="ghost">Reserve a place</BButton>
         <BButton v-else-if="nextWorkshop.bookingUrl" :href="nextWorkshop.bookingUrl" variant="ghost">
-          Reserve a place →
+          Reserve a place
         </BButton>
         <p v-else class="b-caption">Bookings closed</p>
       </EventBlock>
 
-      <section v-if="invite" v-reveal class="chapter">
+      <section v-if="invite" class="chapter">
         <ChapterHead title="The invite" />
         <WorkshopInvite :media="invite" :title="nextWorkshop.title" />
       </section>
 
       <!-- the practical lines answer the fear, on paper -->
-      <section v-if="practicalLines.length || partners.length || facilitators.length" v-reveal class="chapter chapter--paper">
+      <section v-if="practicalLines.length || partners.length || facilitators.length" class="chapter chapter--paper">
         <ChapterHead title="What to know" />
         <div class="what">
           <p v-for="(line, i) in practicalLines" :key="i" class="b-lede">{{ line }}</p>
@@ -117,30 +117,30 @@ useShareMeta({
         </div>
       </section>
 
-      <section v-if="rsvpOpen" id="rsvp" v-reveal class="chapter">
+      <section v-if="rsvpOpen" id="rsvp" class="chapter">
         <ChapterHead title="Reserve a place" />
         <RsvpForm :workshop-id="nextWorkshop.id" />
       </section>
     </template>
     <section v-else class="chapter">
-      <ChapterHead title="Workshops" />
+      <ChapterHead title="Workshops" :level="1" />
       <p class="b-lede">No workshop is scheduled right now. The next date lands here first. TBC.</p>
     </section>
 
-    <section v-if="futureWorkshops.length" v-reveal class="chapter">
+    <section v-if="futureWorkshops.length" class="chapter">
       <ChapterHead title="After that" />
       <ul class="b-ruled">
         <li v-for="workshop in futureWorkshops" :key="workshop.id">
           <span class="num">{{ workshopNo(workshop) }}</span>
           <NuxtLink :to="workshopPath(workshop)" class="row-link">
             {{ workshop.title }}
-            <small>{{ formatWalkDate(workshop.date) }} · {{ workshop.venueName ?? 'Venue TBC' }}</small>
+            <small>{{ formatWalkDate(workshop.date) }}, {{ workshop.venueName ?? 'Venue TBC' }}</small>
           </NuxtLink>
         </li>
       </ul>
     </section>
 
-    <section v-if="pastWorkshops.length" v-reveal class="chapter">
+    <section v-if="pastWorkshops.length" class="chapter">
       <ChapterHead title="From the last workshops" />
       <ul class="b-ruled">
         <li v-for="workshop in pastWorkshops" :key="workshop.id">
@@ -148,7 +148,7 @@ useShareMeta({
           <NuxtLink :to="workshopPath(workshop)" class="row-link">
             {{ workshop.title }}
             <small>
-              {{ formatWalkDate(workshop.date) }}<template v-if="produced(workshop)"> · {{ produced(workshop) }}</template>
+              {{ formatWalkDate(workshop.date) }}<template v-if="produced(workshop)">, {{ produced(workshop) }}</template>
             </small>
           </NuxtLink>
         </li>
@@ -169,6 +169,6 @@ useShareMeta({
   display: block;
 }
 .row-link:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 </style>

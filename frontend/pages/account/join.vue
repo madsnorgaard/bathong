@@ -56,7 +56,7 @@ async function choose() {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead :title="order ? 'Pay by EFT' : 'Choose a plan'" />
+    <ChapterHead :title="order ? 'Pay by EFT' : 'Choose a plan'" :level="1" />
     <AccountNav />
 
     <!-- the details of an open order -->
@@ -78,7 +78,7 @@ async function choose() {
       <p v-if="!bank?.accountNumber" class="b-caption muted">Bank details follow by email. TBC.</p>
       <p>{{ bank?.paymentNote ?? 'Use the reference exactly as shown. We confirm EFTs by hand, usually within two working days.' }}</p>
       <p>When it shows, your card and member number appear on your desk and we email you.</p>
-      <p class="b-caption"><NuxtLink to="/account">Back to your desk →</NuxtLink></p>
+      <p class="b-caption"><NuxtLink to="/account">Back to your desk</NuxtLink></p>
       <p class="b-caption muted">
         Paid the wrong amount or used the wrong reference? Write to <a :href="`mailto:${contact}`">{{ contact }}</a>.
       </p>
@@ -88,7 +88,7 @@ async function choose() {
     <section v-else-if="!renewable" class="account-form">
       <p class="b-lede">Your membership runs until {{ runsUntil }}.</p>
       <p>Renewal opens 30 days before. Nothing to do now.</p>
-      <p class="b-caption"><NuxtLink to="/account">Back to your desk →</NuxtLink></p>
+      <p class="b-caption"><NuxtLink to="/account">Back to your desk</NuxtLink></p>
     </section>
 
     <!-- the choice -->
@@ -110,7 +110,7 @@ async function choose() {
       <p v-if="prices?.priceNote" class="b-caption muted">{{ prices.priceNote }}</p>
       <p v-if="errorMessage" class="b-caption error" role="alert">{{ errorMessage }}</p>
       <BButton type="submit" variant="ghost" :disabled="pending">
-        {{ pending ? 'One moment...' : 'Give me the details →' }}
+        {{ pending ? 'One moment...' : 'Give me the details' }}
       </BButton>
     </form>
   </div>
@@ -150,7 +150,7 @@ async function choose() {
   text-transform: uppercase;
 }
 .reference {
-  color: var(--signal);
+  color: var(--link-on-dark);
   user-select: all;
 }
 .plans {
@@ -187,7 +187,7 @@ async function choose() {
   flex: 1;
 }
 .error {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .muted {
   color: var(--grey-ghost);
@@ -197,6 +197,6 @@ async function choose() {
   color: var(--grey-fog);
 }
 .b-caption a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 </style>

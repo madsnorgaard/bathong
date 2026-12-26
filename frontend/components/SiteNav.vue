@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Sticky nav on the ink ground: translucent ink with the system's 10px
- * backdrop blur, hairline below. Seven links, no more; Albums lives in the
+ * Sticky nav on the ink ground, hairline below. The page you are on ends in
+ * the jacaranda stop, the way the mark does. Seven links, no more; Albums lives in the
  * footer. Join shows until the visitor is an active member. At 1180px,
  * where the bar stops fitting on one line, the links become a focus-trapped
  * sheet (W7). The first stop on every page is the skip link, seen only when
@@ -23,7 +23,7 @@ const links = [
 // (fetched once in app.vue), so SSR and client render the same link.
 const { user, isSignedIn } = useAuth()
 const accountLink = computed(() =>
-  isSignedIn.value ? { to: '/account', label: 'Account →' } : { to: '/account/sign-in', label: 'Sign in →' },
+  isSignedIn.value ? { to: '/account', label: 'Account' } : { to: '/account/sign-in', label: 'Sign in' },
 )
 // Join is the door: an account first, then the plan. An active member is
 // already through it, so the door goes and Account is the one link left.
@@ -119,7 +119,7 @@ onBeforeUnmount(() => {
       <nav class="links b-kicker" aria-label="Main">
         <NuxtLink v-for="link in links" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
       </nav>
-      <BButton v-if="joinLink" :to="joinLink" variant="ghost" size="sm" class="join">Join →</BButton>
+      <BButton v-if="joinLink" :to="joinLink" variant="signal" size="sm" class="join">Join</BButton>
       <NuxtLink :to="accountLink.to" class="account b-kicker">{{ accountLink.label }}</NuxtLink>
       <button
         ref="toggleEl"
@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
       </nav>
       <!-- the doors stay in reach: pinned to the sheet's foot, never below the fold -->
       <div class="sheet-actions">
-        <BButton v-if="joinLink" :to="joinLink" variant="ghost" class="sheet-join">Join →</BButton>
+        <BButton v-if="joinLink" :to="joinLink" variant="signal" class="sheet-join">Join</BButton>
         <NuxtLink :to="accountLink.to" class="sheet-account b-kicker">{{ accountLink.label }}</NuxtLink>
       </div>
     </div>
@@ -154,15 +154,14 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: color-mix(in srgb, var(--ink) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--ink);
   border-bottom: var(--hairline);
 }
 .nav-inner {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--gutter);
 }
 /* the mark is a 44px target in the bar; the type does not move */
 .nav-inner :deep(.b-mark) {
@@ -175,7 +174,7 @@ onBeforeUnmount(() => {
 /* off the page until the keyboard lands on it, then a paper tab on the bar */
 .skip {
   position: absolute;
-  left: var(--space-4);
+  left: var(--gutter);
   top: var(--space-2);
   z-index: 1;
   padding: var(--space-3) var(--space-4);
@@ -191,8 +190,9 @@ onBeforeUnmount(() => {
 }
 .links {
   display: flex;
-  gap: var(--space-4);
+  gap: clamp(12px, 1.4vw, 24px);
   flex: 1;
+  margin-left: var(--space-3);
 }
 /* as tall as Join beside them: a 44px target, the bar's height unchanged */
 .links a {
@@ -203,7 +203,20 @@ onBeforeUnmount(() => {
 }
 .links a:hover,
 .links a.router-link-active {
-  color: var(--signal);
+  color: var(--paper);
+}
+.links a::after,
+.sheet-links a::after {
+  content: '';
+  width: 0.36em;
+  height: 0.36em;
+  margin-left: 0.14em;
+  align-self: center;
+  transform: translateY(0.18em);
+}
+.links a.router-link-active::after,
+.sheet-links a.router-link-active::after {
+  background: var(--jacaranda);
 }
 /* as tall as Join, so the bar keeps its height when a member has no Join */
 .account {
@@ -214,12 +227,11 @@ onBeforeUnmount(() => {
 }
 .account:hover,
 .account.router-link-active {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
-/* same plate as Join: signal label, paper border, on ink */
 .sheet-toggle {
   display: none;
-  color: var(--signal);
+  color: var(--paper);
   border-color: var(--paper);
 }
 .sheet-toggle:hover {
@@ -258,7 +270,7 @@ onBeforeUnmount(() => {
     height: calc(100dvh - var(--nav-bar-h));
     overflow-y: auto; /* safety valve; the fluid rhythm below means it should never engage */
     overscroll-behavior: contain;
-    padding: var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+    padding: var(--space-4) var(--gutter) calc(var(--space-4) + env(safe-area-inset-bottom));
     border-bottom: var(--hairline);
   }
   .sheet-links {
@@ -277,7 +289,7 @@ onBeforeUnmount(() => {
   }
   .sheet-links a:hover,
   .sheet-links a.router-link-active {
-    color: var(--signal);
+    color: var(--link-on-dark);
   }
   .sheet-actions {
     margin-top: auto;
@@ -288,10 +300,6 @@ onBeforeUnmount(() => {
     justify-content: space-between;
     gap: var(--space-4);
   }
-  .sheet-actions :deep(.sheet-join) {
-    color: var(--signal);
-    border-color: var(--paper);
-  }
   .sheet-account {
     color: var(--grey-fog);
     min-height: 44px;
@@ -300,7 +308,7 @@ onBeforeUnmount(() => {
   }
   .sheet-account:hover,
   .sheet-account.router-link-active {
-    color: var(--signal);
+    color: var(--link-on-dark);
   }
 }
 </style>

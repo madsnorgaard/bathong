@@ -51,7 +51,7 @@ async function submit() {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead title="Make an account" />
+    <ChapterHead title="Make an account" :level="1" />
 
     <div v-if="done" class="account-form state">
       <p class="b-lede">Check your inbox.</p>
@@ -83,14 +83,14 @@ async function submit() {
       </div>
       <p v-if="errorMessage" class="b-caption error" role="alert">{{ errorMessage }}</p>
       <BButton type="submit" variant="ghost" :disabled="!canSend">
-        {{ pending ? 'Making it...' : 'Make my account →' }}
+        {{ pending ? 'Making it...' : 'Make my account' }}
       </BButton>
       <p class="b-caption muted">
         We keep your name and email to run your account.
-        <NuxtLink to="/privacy">Read the privacy notice →</NuxtLink>
+        <NuxtLink to="/privacy">Read the privacy notice</NuxtLink>
       </p>
       <p class="b-caption">
-        Already have one? <NuxtLink to="/account/sign-in">Sign in →</NuxtLink>
+        Already have one? <NuxtLink to="/account/sign-in">Sign in</NuxtLink>
       </p>
     </form>
   </div>
@@ -133,7 +133,7 @@ async function submit() {
   overflow: hidden;
 }
 .error {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .muted {
   color: var(--grey-ghost);
@@ -142,6 +142,6 @@ async function submit() {
   color: var(--grey-fog);
 }
 .b-caption a:hover {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 </style>
