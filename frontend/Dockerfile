@@ -23,6 +23,11 @@ ENV IPX_SOURCE_URL=$IPX_SOURCE_URL
 RUN npm run build
 
 FROM node:26-alpine AS runner
+
+# The server starts with plain node. npm is not needed here and brings
+# vulnerable packages of its own.
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NUXT_TELEMETRY_DISABLED=1
