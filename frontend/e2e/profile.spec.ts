@@ -30,7 +30,7 @@ test('a member fills in their profile, adds a portrait, and joins the roster', a
   // before membership: the page is honest about it
   await gotoHydrated(page, '/account/profile')
   await expect(page.getByText('Your profile arrives with your membership.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('link', { name: 'Join' })).toBeVisible()
+  await expect(page.locator('main .account-form').getByRole('link', { name: 'Join' })).toBeVisible()
   const accountNav = page.locator('nav[aria-label="Account"] a')
   await expect(accountNav).toHaveText(['Desk', 'Profile', 'Security', 'Join'])
 

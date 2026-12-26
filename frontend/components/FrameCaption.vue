@@ -8,15 +8,13 @@ const props = defineProps<{
   index?: string
   place?: string
   time?: string
-  /** kept for callers outside a .b-frame; the label looks the same */
-  standalone?: boolean
 }>()
 
 const where = computed(() => [props.place, props.time].filter(Boolean).join(', '))
 </script>
 
 <template>
-  <figcaption class="caption label" :class="{ standalone }">
+  <figcaption class="caption label">
     <span class="b-credit">{{ credit }}</span>
     <span v-if="where" class="where">{{ where }}</span>
     <span v-if="index" class="index">{{ index }}</span>
@@ -49,5 +47,9 @@ const where = computed(() => [props.place, props.time].filter(Boolean).join(', '
 .index {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
+}
+:global(.chapter--paper .label .where),
+:global(.chapter--paper .label .index) {
+  color: var(--grey-ink);
 }
 </style>

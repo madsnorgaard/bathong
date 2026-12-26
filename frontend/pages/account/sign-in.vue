@@ -79,7 +79,7 @@ async function submit() {
   max-width: 28rem;
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .sep {
   margin: 0 var(--space-2);

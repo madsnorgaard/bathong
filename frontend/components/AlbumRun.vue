@@ -13,10 +13,11 @@ interface MediaLike {
   height?: number | null
 }
 
-defineProps<{
+const props = defineProps<{
   images: MediaLike[]
   credit: string
 }>()
+const widths = computed(() => hangWidths(props.images.map((image) => mediaAspect(image))))
 </script>
 
 <template>
@@ -33,12 +34,12 @@ defineProps<{
         :alt="image.alt ?? ''"
         :width="image.width ?? undefined"
         :height="image.height ?? undefined"
-        sizes="390:100vw xs:100vw md:60vw lg:60vw xl:60vw"
+        :sizes="hangSizes(widths[i] ?? 50)"
         format="avif,webp"
         :loading="i === 0 ? 'eager' : 'lazy'"
         :img-attrs="{ class: 'run-img' }"
       />
-      <FrameCaption standalone :credit="albumImageCredit(image, credit)" :index="frameIndex(i + 1, images.length)" />
+      <FrameCaption :credit="albumImageCredit(image, credit)" :index="frameIndex(i + 1, images.length)" />
       <!-- the same words are the photograph's alt text: shown here, said once there -->
       <p v-if="image.alt" class="b-caption note" aria-hidden="true">{{ image.alt }}</p>
     </figure>

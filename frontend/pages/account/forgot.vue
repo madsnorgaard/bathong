@@ -63,7 +63,7 @@ async function submit() {
   max-width: 28rem;
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .b-caption a {
   color: var(--grey-fog);

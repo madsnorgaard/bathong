@@ -281,7 +281,7 @@ async function submitDelete() {
   min-height: 44px;
 }
 .ok {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .linkish {
   background: none;
@@ -298,7 +298,7 @@ async function submitDelete() {
   color: var(--link-on-dark);
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .muted {
   color: var(--grey-ghost);

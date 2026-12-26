@@ -187,7 +187,7 @@ async function choose() {
   flex: 1;
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .muted {
   color: var(--grey-ghost);

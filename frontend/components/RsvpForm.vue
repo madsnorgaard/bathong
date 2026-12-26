@@ -108,7 +108,7 @@ async function submit() {
   overflow: hidden;
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .state {
   border: 1px solid var(--grey-line);

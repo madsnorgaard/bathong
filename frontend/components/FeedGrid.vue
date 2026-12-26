@@ -19,9 +19,14 @@ const props = defineProps<{ frames: FrameDoc[]; essays?: Map<string | number, Es
 const rows = computed(() =>
   [
     { strip: false, frames: props.frames.slice(0, 2), sizes: 'xs:100vw md:50vw lg:50vw xl:50vw' },
-    { strip: true, frames: props.frames.slice(2, 6), sizes: '390:50vw xs:50vw md:25vw lg:25vw xl:25vw' },
+    { strip: true, frames: props.frames.slice(2, 6), sizes: stripSizes(props.frames.slice(2, 6).length) },
   ].filter((row) => row.frames.length),
 )
+// a short strip hangs its frames wider; under 390px they stand one to a row
+function stripSizes(count: number): string {
+  const share = Math.ceil(100 / Math.max(count, 1))
+  return `320:100vw 390:50vw xs:50vw md:${share}vw lg:${share}vw xl:${share}vw`
+}
 </script>
 
 <template>

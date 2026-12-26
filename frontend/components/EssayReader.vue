@@ -280,7 +280,6 @@ function onKeydown(e: KeyboardEvent) {
           >
         </picture>
         <FrameCaption
-          standalone
           :credit="capsule(block.single).credit"
           :index="capsule(block.single).index"
           :place="capsule(block.single).place"

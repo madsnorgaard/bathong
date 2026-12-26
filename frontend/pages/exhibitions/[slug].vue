@@ -115,7 +115,7 @@ useShareMeta({
         preload
         :img-attrs="{ class: 'run-img' }"
       />
-      <FrameCaption standalone :credit="hero.credit?.trim() || 'Bathong. Collective'" />
+      <FrameCaption :credit="hero.credit?.trim() || 'Bathong. Collective'" />
     </figure>
     <figure v-else-if="opener" class="lead frame" :style="{ '--ratio': ratio(opener.image) }">
       <a
@@ -138,7 +138,6 @@ useShareMeta({
         />
       </a>
       <FrameCaption
-        standalone
         :credit="frameCredit(opener)"
         :place="opener.location ?? undefined"
         :time="opener.year ? String(opener.year) : undefined"
@@ -214,7 +213,6 @@ useShareMeta({
             />
           </a>
           <FrameCaption
-            standalone
             :credit="frameCredit(frame)"
             :place="frame.location ?? undefined"
             :time="frame.year ? String(frame.year) : undefined"
@@ -243,7 +241,7 @@ useShareMeta({
               loading="lazy"
               :img-attrs="{ class: 'run-img' }"
             />
-            <FrameCaption standalone :credit="essayLead(essay)!.credit" />
+            <FrameCaption :credit="essayLead(essay)!.credit" />
           </figure>
           <div class="essay-words">
             <h3 class="b-display-2">{{ essay.title }}</h3>
@@ -457,8 +455,7 @@ useShareMeta({
   .about-card {
     margin-top: var(--space-4);
   }
-  .cell.wide,
-    .essays {
+  .essays {
     gap: var(--space-5);
   }
   .essay,

@@ -48,6 +48,6 @@ async function submit() {
   gap: var(--space-3);
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 </style>

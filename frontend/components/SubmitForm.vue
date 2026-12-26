@@ -258,7 +258,7 @@ function submit() {
   overflow: hidden;
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 /* the upload state is a rule, like the reader's counter */
 .progress {

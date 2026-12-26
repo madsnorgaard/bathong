@@ -236,10 +236,10 @@ async function save() {
   color: var(--link-on-dark);
 }
 .ok {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 .muted {
   color: var(--grey-ghost);

@@ -35,9 +35,9 @@ for (const { path, title, label = 'Share' } of PAGES) {
     const mail = row.getByRole('link', { name: /Email/ })
     expect((await mail.getAttribute('href')) ?? '').toMatch(/^mailto:\?subject=Bathong/)
 
-    // every label in the row ends with the arrow, except the state word
+    // plain words, no arrows
     for (const text of await row.locator('a, button').allTextContents()) {
-      expect(text.trim()).toMatch(/\S/)
+      expect(text.trim()).toMatch(/^[\w ]+\.?$/)
     }
   })
 }

@@ -80,6 +80,6 @@ onMounted(() => {
   max-width: 28rem;
 }
 .error {
-  color: var(--link-on-dark);
+  color: var(--signal);
 }
 </style>
