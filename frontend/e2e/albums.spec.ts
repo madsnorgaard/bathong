@@ -61,7 +61,7 @@ test('an album shares its generated C6 card', async ({ page }) => {
 test('Albums is linked from the footer, with Exhibitions, About and Privacy, and not from the main nav', async ({ page }) => {
   await page.goto('/')
   const site = page.locator('footer nav[aria-label="Site"] a')
-  await expect(site).toHaveText(['Albums →', 'Exhibitions →', 'About →', 'Privacy →'])
+  await expect(site).toHaveText(['Albums', 'Exhibitions', 'About', 'Privacy'])
   await expect(site.nth(0)).toHaveAttribute('href', '/albums')
   await expect(site.nth(1)).toHaveAttribute('href', '/exhibitions')
   await expect(site.nth(2)).toHaveAttribute('href', '/about')

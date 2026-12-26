@@ -145,20 +145,37 @@ test.describe('walks', () => {
 })
 
 test.describe('about', () => {
-  test('renders the word, the directors and honest pricing', async ({ page }) => {
+  test('renders the word, the directors and the door to membership', async ({ page }) => {
     await page.goto('/about')
     await expectShareMeta(page)
     await expect(page.getByText('ba·thong')).toBeVisible()
     await expect(page.getByText('Emmanuel Munano')).toBeVisible()
     await expect(page.getByText('Mads Nørgaard')).toBeVisible()
-    // the fee is its own block: three rows, the seeded numbers, the kicker under them
+    await expect(page.getByText(/Anyone can join/)).toBeVisible()
+    await expect(page.locator('main').getByRole('link', { name: 'How membership works' })).toHaveAttribute('href', '/join')
+    await expect(page.getByText(/keep their copyright/i).first()).toBeVisible()
+  })
+})
+
+test.describe('join', () => {
+  test('says what a member gets and pays before it asks for an account', async ({ page }) => {
+    await page.goto('/join')
+    await expectShareMeta(page)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Join.')
     const fee = page.locator('.fee')
     await expect(fee).toContainText('R 250')
     await expect(fee).toContainText('R 100')
     await expect(fee).toContainText('R 1000')
+    // the first year, added up: 250 + 1000, and 250 + 12 x 100
+    await expect(fee.locator('.first-year')).toContainText('R 1250')
+    await expect(fee.locator('.first-year')).toContainText('R 1450')
     await expect(fee.locator('.note')).toContainText(/monthly or annual membership/)
     await expect(page.getByText(/Anyone can join/)).toBeVisible()
+    await expect(page.locator('.steps li')).toHaveCount(4)
+    await expect(page.locator('main').getByRole('link', { name: 'Make a free account' }).first()).toHaveAttribute(
+      'href',
+      '/account/sign-up',
+    )
     await expect(page.locator('.open-door')).toContainText(/write to us anyway/)
-    await expect(page.getByText(/keep their copyright/i).first()).toBeVisible()
   })
 })

@@ -73,11 +73,11 @@ async function submit() {
       </div>
       <p v-if="errorMessage" class="b-caption error" role="alert">{{ errorMessage }}</p>
       <BButton type="submit" :disabled="pending || !name || !email">
-        {{ pending ? 'Sending...' : 'Reserve a place →' }}
+        {{ pending ? 'Sending...' : 'Reserve a place' }}
       </BButton>
       <p class="b-caption popia">
         Your name and email are stored only to run this {{ noun }}, visible to the editorial team only,
-        and deleted on request. <NuxtLink to="/privacy">Privacy →</NuxtLink>
+        and deleted on request. <NuxtLink to="/privacy">Privacy</NuxtLink>
       </p>
     </form>
   </div>

@@ -62,11 +62,11 @@ const priceLine = computed(() => {
   if (guest != null) {
     parts.push(guest === 0 ? 'free for guests' : `${formatPrice(guest)} for guests`)
   }
-  return parts.join(' · ') || null
+  return parts.join(', ') || null
 })
 
 const metaLine = computed(() =>
-  [spotsLine.value, priceLine.value].filter(Boolean).join(' · '),
+  [spotsLine.value, priceLine.value].filter(Boolean).join(', '),
 )
 
 const routeBlocks = computed(() => richTextBlocks(props.walk.route as never))
@@ -84,7 +84,7 @@ const inProgress = computed(() => {
 <template>
   <section class="event on-jacaranda" :aria-label="`${nounCap} ${walk.number ?? 1}`">
     <p class="b-kicker">
-      {{ inProgress ? (kind === 'workshop' ? 'Happening now' : 'Walking now') : `Next ${kind}` }} · {{ walkNo(walk) }}
+      {{ inProgress ? (kind === 'workshop' ? 'Happening now' : 'Walking now') : `Next ${kind}` }} {{ walkNo(walk) }}
     </p>
     <!-- a walk's headline is the date; a workshop is about its subject,
          so the title carries the plate before the date -->
@@ -112,23 +112,26 @@ const inProgress = computed(() => {
     <div class="cta">
       <slot>
         <BButton v-if="walk.bookingUrl" :href="walk.bookingUrl" variant="ghost">
-          Reserve a place →
+          Reserve a place
         </BButton>
-        <BButton v-else :to="kind === 'workshop' ? '/workshops' : '/walks'" variant="ghost">Reserve a place →</BButton>
+        <BButton v-else :to="kind === 'workshop' ? '/workshops' : '/walks'" variant="ghost">Reserve a place</BButton>
       </slot>
     </div>
   </section>
 </template>
 
 <style scoped>
+/* the deep plate: date, place and price are small type, and paper on it is
+   above 7:1 where the bright one gives 4.18:1 */
 .event {
-  padding: var(--space-6) var(--space-4);
+  background: var(--jacaranda-deep);
+  padding: var(--space-6) var(--gutter);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 .event .b-kicker {
-  color: color-mix(in srgb, var(--paper) 80%, transparent);
+  color: var(--paper);
 }
 .event-title {
   color: var(--paper);

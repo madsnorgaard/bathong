@@ -15,7 +15,7 @@ const message = computed(() =>
     <p class="b-kicker">{{ error.statusCode }}</p>
     <h1 class="b-mark b-mark--hero">Bathong<span class="dot">.</span></h1>
     <p class="b-lede">{{ message }}</p>
-    <BButton variant="ghost" @click="clearError({ redirect: '/' })">Back to the light →</BButton>
+    <BButton variant="ghost" @click="clearError({ redirect: '/' })">Back to the light</BButton>
   </div>
 </template>
 
@@ -26,6 +26,6 @@ const message = computed(() =>
   flex-direction: column;
   justify-content: center;
   gap: var(--space-4);
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-6) var(--gutter);
 }
 </style>

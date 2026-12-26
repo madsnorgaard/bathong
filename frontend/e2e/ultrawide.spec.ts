@@ -8,7 +8,7 @@ import { test, expect } from '@playwright/test'
  */
 test.use({ viewport: { width: 3440, height: 1440 }, deviceScaleFactor: 1 })
 
-const PAGES = ['/', '/stories', '/albums', '/photographers', '/archive', '/stories/demo-reader-essay']
+const PAGES = ['/', '/stories', '/albums', '/photographers', '/join', '/archive', '/stories/demo-reader-essay']
 
 for (const path of PAGES) {
   test(`${path} at 3440px: no horizontal scroll, a candidate as wide as every box`, async ({ page }) => {

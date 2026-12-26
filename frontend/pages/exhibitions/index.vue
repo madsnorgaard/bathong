@@ -86,7 +86,7 @@ useShareMeta({
             :preload="i === 0"
             :img-attrs="{ class: 'work-img' }"
           />
-          <FrameCaption standalone :credit="item.lead.credit" />
+          <FrameCaption :credit="item.lead.credit" />
         </figure>
       </div>
       <div class="feature-plate on-jacaranda">
@@ -98,12 +98,12 @@ useShareMeta({
           </p>
           <p class="b-display-2 where">{{ item.doc.venue ?? 'Venue TBC' }}</p>
         </div>
-        <span class="b-btn b-btn--ghost door">See the exhibition →</span>
+        <span class="b-btn b-btn--ghost door">See the exhibition</span>
       </div>
     </NuxtLink>
 
     <!-- the record: what has hung, newest first -->
-    <section v-if="past.length" v-reveal class="chapter">
+    <section v-if="past.length" class="chapter">
       <ChapterHead title="Past exhibitions" />
       <div class="record">
         <NuxtLink
@@ -111,7 +111,7 @@ useShareMeta({
           :key="item.doc.id"
           :to="exhibitionPath(item.doc)"
           class="cell"
-          :class="[span(item, i), { dropped: i % 2 === 1 }]"
+          :class="[span(item, i)]"
         >
           <figure v-if="item.lead" class="work">
             <NuxtPicture
@@ -124,11 +124,11 @@ useShareMeta({
               loading="lazy"
               :img-attrs="{ class: 'work-img' }"
             />
-            <FrameCaption standalone :credit="item.lead.credit" />
+            <FrameCaption :credit="item.lead.credit" />
           </figure>
           <h3 class="b-display-2">{{ item.doc.title }}</h3>
           <p class="b-caption">
-            {{ item.doc.venue ?? 'Venue TBC' }} · {{ item.dateLines.join(' ') }}
+            {{ item.doc.venue ?? 'Venue TBC' }}, {{ item.dateLines.join(' ') }}
           </p>
         </NuxtLink>
       </div>
@@ -146,19 +146,19 @@ useShareMeta({
       <ul class="b-ruled doors">
         <li>
           <NuxtLink to="/stories" class="row-link">
-            Read the essays →
+            Read the essays
             <small>Where the frames are sequenced before they are hung</small>
           </NuxtLink>
         </li>
         <li>
           <NuxtLink to="/archive" class="row-link">
-            Walk the archive →
+            Walk the archive
             <small>Every published frame, credited</small>
           </NuxtLink>
         </li>
         <li>
-          <NuxtLink to="/about#membership" class="row-link">
-            How membership works →
+          <NuxtLink to="/join" class="row-link">
+            How membership works
             <small>The wall is one of the things it is for</small>
           </NuxtLink>
         </li>
@@ -231,7 +231,7 @@ useShareMeta({
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--space-5);
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-5) var(--gutter);
   margin-top: var(--space-5);
   min-width: 0;
 }
@@ -293,14 +293,11 @@ useShareMeta({
 .cell.narrow {
   grid-column: span 5;
 }
-.cell.dropped {
-  margin-top: var(--space-6);
-}
 .cell .b-display-2 {
   margin-top: var(--space-2);
 }
 .cell:hover .b-display-2 {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 
 /* the empty wall */
@@ -352,9 +349,6 @@ useShareMeta({
   .cell.wide,
   .cell.narrow {
     grid-column: span 12;
-  }
-  .cell.dropped {
-    margin-top: 0;
   }
   .empty-words,
   .doors {

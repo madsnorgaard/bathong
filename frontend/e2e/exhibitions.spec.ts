@@ -72,7 +72,7 @@ test('the exhibitions index lists the demo exhibition: on now, venue, dates, a c
 test('an exhibition: frames uncropped and credited through ipx, venue, dates, partners, the essay as a door', async ({ page }) => {
   await gotoHydrated(page, EXHIBITION)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(TITLE)
-  await expect(page.getByText('Exhibition · On now')).toBeVisible()
+  await expect(page.getByText('Exhibition, On now')).toBeVisible()
   await expect(page.getByText(/Photographs ©/).getByRole('link', { name: 'Mads Nørgaard' })).toHaveAttribute(
     'href',
     MADS,

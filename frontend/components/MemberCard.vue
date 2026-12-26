@@ -36,11 +36,11 @@ const detail = computed(() => {
     <p class="name">{{ name }}</p>
     <p v-if="detail" class="card-line detail">{{ detail }}</p>
     <p v-else-if="state === 'pending'" class="card-line detail">
-      <NuxtLink to="/account/join">How to pay →</NuxtLink>
+      <NuxtLink to="/account/join">How to pay</NuxtLink>
     </p>
     <div v-else class="cta">
       <p class="card-line detail">Join the collective.</p>
-      <BButton to="/account/join" variant="signal">Join →</BButton>
+      <BButton to="/account/join" variant="signal">Join</BButton>
     </div>
     <p class="card-line foot">Membership cards supported by the Press Club NPC</p>
   </div>

@@ -32,13 +32,7 @@ const senses = computed(() =>
 )
 const manifestoParagraphs = computed(() => richTextParagraphs(manifesto.value?.body as never))
 const directors = computed(() => people.value?.docs ?? [])
-const benefits = computed(() => membership.value?.benefits ?? [])
 const contactEmail = computed(() => settings.value?.contactEmail || null)
-// Join goes to sign-up on the site (the desk when signed in), unless the
-// global points it elsewhere.
-const { isSignedIn } = useAuth()
-const joinExternal = computed(() => membership.value?.joinUrl || null)
-const joinTo = computed(() => (isSignedIn.value ? '/account' : '/account/sign-up'))
 
 function personContact(person: Person): string | null {
   if (person.showContact && person.contactEmail) return person.contactEmail
@@ -62,23 +56,23 @@ function contactParts(person: Person): [string, string] {
     <section class="chapter word">
       <DictionaryCard
         v-if="senses.length"
+        heading
         :headword="manifesto?.headword ?? 'ba·thong'"
         :senses="senses"
       />
-      <div v-reveal class="manifesto">
+      <div class="manifesto">
         <p v-for="(para, i) in manifestoParagraphs" :key="i" class="b-lede">{{ para }}</p>
       </div>
     </section>
 
     <!-- the directors -->
-    <section v-reveal class="chapter">
+    <section class="chapter">
       <ChapterHead title="The founding circle" />
       <div class="people">
         <article
-          v-for="(person, i) in directors"
+          v-for="person in directors"
           :key="person.id"
           class="person"
-          :class="{ dropped: i % 2 === 1 }"
         >
           <BFrame
             :src="mediaSrc(person.portrait as never)"
@@ -102,53 +96,20 @@ function contactParts(person: Person): [string, string] {
     </section>
 
     <!-- membership: the paper chapter -->
-    <section id="membership" v-reveal class="chapter chapter--paper">
+    <section id="membership" class="chapter chapter--paper membership">
       <ChapterHead title="Membership" />
-      <ul class="b-ruled benefits">
-        <li v-for="(benefit, i) in benefits" :key="i">
-          <div>
-            {{ benefit.title }}
-            <small v-if="benefit.description">{{ benefit.description }}</small>
-          </div>
-        </li>
-      </ul>
-      <!-- the fee: three numbers as rows, the kicker under them -->
-      <div class="fee" aria-label="The fee">
-        <p class="b-kicker fee-head">One membership, one price</p>
-        <dl class="fee-rows">
-          <div>
-            <dt class="b-caption">Join</dt>
-            <dd><span class="amount">{{ formatPrice(membership?.joiningFee) }}</span><small class="b-caption">once</small></dd>
-          </div>
-          <div>
-            <dt class="b-caption">Monthly</dt>
-            <dd><span class="amount">{{ formatPrice(membership?.priceMonthly) }}</span><small class="b-caption">a month</small></dd>
-          </div>
-          <div>
-            <dt class="b-caption">Annual</dt>
-            <dd><span class="amount">{{ formatPrice(membership?.priceAnnual) }}</span><small class="b-caption">a year</small></dd>
-          </div>
-        </dl>
-        <p v-if="membership?.priceNote" class="b-caption note">{{ membership.priceNote }}</p>
-      </div>
-
-      <!-- the door -->
-      <div class="join">
-        <p class="apply">
-          Anyone can join. An account is free; membership is a plan and a card.
+      <div>
+        <p class="b-lede">
+          Anyone can join. {{ formatPrice(membership?.joiningFee) }} once, then
+          {{ formatPrice(membership?.priceMonthly) }} a month or {{ formatPrice(membership?.priceAnnual) }} a year.
+          You keep your copyright. Always.
         </p>
-        <BButton v-if="joinExternal" :href="joinExternal" variant="signal">Join →</BButton>
-        <BButton v-else :to="joinTo" variant="signal">Join →</BButton>
+        <BButton to="/join" variant="signal" class="how">How membership works</BButton>
       </div>
-
-      <!-- the open door, on its own -->
-      <aside v-if="membership?.openDoorNote" class="open-door">
-        <p>{{ membership.openDoorNote }}</p>
-      </aside>
     </section>
 
     <!-- the record -->
-    <section v-reveal class="chapter">
+    <section class="chapter">
       <ChapterHead title="On the record" />
       <p class="b-lede npc">
         Bathong. Collective is registering as a non-profit company (NPC) in South Africa.
@@ -169,6 +130,20 @@ function contactParts(person: Person): [string, string] {
   .word {
     grid-template-columns: 1fr;
   }
+}
+/* the word is the page's headline: set as large as the column takes */
+.word :deep(.b-dict) {
+  font-size: 1rem;
+  padding: clamp(24px, 3vw, 48px);
+}
+.word :deep(.entry) {
+  font-size: clamp(2.75rem, 7.4vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-4);
+}
+.word :deep(.senses) {
+  margin-top: var(--space-4);
 }
 .manifesto {
   display: flex;
@@ -193,17 +168,13 @@ function contactParts(person: Person): [string, string] {
   /* the mono address never widens its column past its share of the grid */
   min-width: 0;
 }
-.person.dropped {
-  margin-top: var(--space-5);
-}
 .person .b-display-2 {
   overflow-wrap: break-word;
 }
-.portrait {
-  border: 1px solid var(--grey-line);
-}
 .contact {
-  color: var(--signal);
+  text-decoration: underline var(--jacaranda) 2px;
+  text-underline-offset: 0.3em;
+  color: var(--link-on-dark);
   overflow-wrap: anywhere; /* the backstop: a long domain wraps, never overflows */
 }
 /* on a phone the two columns are narrow: the furniture tightens to fit them */
@@ -211,104 +182,25 @@ function contactParts(person: Person): [string, string] {
   .people {
     gap: var(--space-3);
   }
-  .person.dropped {
-    margin-top: var(--space-4);
-  }
-  .contact {
-    letter-spacing: 0.06em;
-  }
 }
 .name-link {
   color: inherit;
 }
 .name-link:hover .b-display-2 {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
-.benefits {
-  max-width: 44rem;
-}
-/* the fee block: ruled rows on paper, the amount in display type */
-.fee {
-  margin-top: var(--space-5);
-  max-width: 44rem;
-}
-.fee-head {
-  color: var(--text-meta);
-  margin-bottom: var(--space-3);
-}
-.fee-rows {
+.membership {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0;
-  border-top: var(--border-frame);
-  border-bottom: var(--border-frame);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 var(--space-6);
+  align-items: start;
 }
-.fee-rows > div {
-  padding: var(--space-3) var(--space-3) var(--space-3) 0;
-  border-right: var(--hairline);
-}
-.fee-rows > div:last-child {
-  border-right: 0;
-}
-.fee-rows > div + div {
-  padding-left: var(--space-3);
-}
-.fee-rows dt {
-  color: var(--text-meta);
-}
-.fee-rows dd {
-  margin: var(--space-1) 0 0;
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-.amount {
-  font-family: var(--font-display);
-  font-size: var(--text-display-2);
-  line-height: var(--leading-display);
-  text-transform: uppercase;
-}
-.fee-rows small {
-  color: var(--text-meta);
-}
-.note {
-  margin-top: var(--space-3);
-  color: var(--text-meta);
-  max-width: 62ch;
-}
-.join {
-  margin-top: var(--space-5);
-}
-.apply {
-  max-width: 62ch;
-  margin: 0 0 var(--space-3);
-}
-/* the open door: one sentence, set apart by the jacaranda rule */
-.open-door {
-  margin-top: var(--space-5);
-  padding-left: var(--space-3);
-  border-left: 3px solid var(--jacaranda);
-  max-width: 48ch;
-  color: var(--text-muted);
-}
-.open-door p {
-  margin: 0;
+.how {
+  margin-top: var(--space-4);
 }
 @media (max-width: 840px) {
-  .fee-rows {
-    grid-template-columns: 1fr;
-  }
-  .fee-rows > div {
-    border-right: 0;
-    border-bottom: var(--hairline);
-    padding: var(--space-3) 0;
-  }
-  .fee-rows > div:last-child {
-    border-bottom: 0;
-  }
-  .fee-rows > div + div {
-    padding-left: 0;
+  .membership {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .npc {

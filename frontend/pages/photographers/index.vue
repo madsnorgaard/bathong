@@ -1,8 +1,7 @@
 <script setup lang="ts">
 /**
  * The roster (W4's index): every member page is built to be sent to a
- * curator; this is the shelf they sit on. Staggered like the founding
- * circle on About.
+ * curator; this is the shelf they sit on.
  */
 import type { Person } from '~/types/payload-types'
 
@@ -31,14 +30,13 @@ useShareMeta({
 
 <template>
   <div class="chapter">
-    <ChapterHead title="Photographers" />
+    <ChapterHead title="Photographers" :level="1" />
     <div class="roster">
       <NuxtLink
-        v-for="(person, i) in people"
+        v-for="person in people"
         :key="person.id"
         :to="`/photographers/${person.slug}`"
         class="person"
-        :class="{ dropped: i % 2 === 1 }"
       >
         <BFrame
           :src="mediaSrc(person.portrait as never)"
@@ -54,6 +52,7 @@ useShareMeta({
       </NuxtLink>
     </div>
     <p v-if="!people.length" class="b-lede">The roster opens with the founding circle. TBC.</p>
+    <p class="door b-lede">Your work could be here. <NuxtLink to="/join">How membership works</NuxtLink></p>
   </div>
 </template>
 
@@ -70,21 +69,15 @@ useShareMeta({
   gap: var(--space-2);
   color: inherit;
 }
-.person.dropped {
-  margin-top: var(--space-5);
-}
 .person:hover .b-display-2 {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
-.portrait {
-  border: 1px solid var(--grey-line);
+.door {
+  margin-top: var(--space-6);
 }
 @media (max-width: 840px) {
   .roster {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .person.dropped {
-    margin-top: var(--space-4);
   }
 }
 </style>

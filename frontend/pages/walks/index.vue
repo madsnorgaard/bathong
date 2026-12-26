@@ -37,7 +37,7 @@ function produced(walk: Walk): string | null {
   }
   count(walk.essays, 'essay')
   count(walk.albums, 'album')
-  return parts.length ? parts.join(' · ') : null
+  return parts.length ? parts.join(', ') : null
 }
 
 // og:image is the generated C4 walk card while a walk is upcoming; between
@@ -60,21 +60,21 @@ useShareMeta({
   <div>
     <template v-if="nextWalk">
       <EventBlock :walk="nextWalk">
-        <BButton v-if="rsvpOpen" href="#rsvp" variant="ghost">Reserve a place →</BButton>
+        <BButton v-if="rsvpOpen" href="#rsvp" variant="ghost">Reserve a place</BButton>
         <BButton v-else-if="nextWalk.bookingUrl" :href="nextWalk.bookingUrl" variant="ghost">
-          Reserve a place →
+          Reserve a place
         </BButton>
         <p v-else class="b-caption">Bookings closed</p>
       </EventBlock>
 
       <!-- the route on the ink ground; the jacaranda line is the subject -->
-      <section v-if="nextRoute" v-reveal class="chapter">
+      <section v-if="nextRoute" class="chapter">
         <ChapterHead title="The route" />
         <RouteMap :route="nextRoute" :meeting-point="nextWalk.meetingPoint" />
       </section>
 
       <!-- answer the fear, on paper -->
-      <section v-reveal class="chapter chapter--paper">
+      <section class="chapter chapter--paper">
         <ChapterHead title="What a walk is" />
         <div class="what">
           <p class="b-lede">Meet at first light. Shoot together. Edit together at the end.</p>
@@ -84,32 +84,32 @@ useShareMeta({
         </div>
       </section>
 
-      <section v-if="rsvpOpen" id="rsvp" v-reveal class="chapter">
+      <section v-if="rsvpOpen" id="rsvp" class="chapter">
         <ChapterHead title="Reserve a place" />
         <RsvpForm :walk-id="nextWalk.id" />
       </section>
     </template>
     <section v-else class="chapter">
-      <ChapterHead title="Walks & sessions" />
+      <ChapterHead title="Walks & sessions" :level="1" />
       <p class="b-lede">No walk is scheduled right now. The next date lands here first. TBC.</p>
     </section>
 
     <!-- only real dates: with nothing scheduled beyond the next walk the
          chapter is absent, never invented -->
-    <section v-if="futureWalks.length" v-reveal class="chapter">
+    <section v-if="futureWalks.length" class="chapter">
       <ChapterHead title="After that" />
       <ul class="b-ruled">
         <li v-for="walk in futureWalks" :key="walk.id">
           <span class="num">{{ walkNo(walk) }}</span>
           <NuxtLink :to="walkPath(walk)" class="row-link">
             {{ walk.title }}
-            <small>{{ formatWalkDate(walk.date) }} · {{ walk.meetingPoint ?? 'Meeting point TBC' }}</small>
+            <small>{{ formatWalkDate(walk.date) }}, {{ walk.meetingPoint ?? 'Meeting point TBC' }}</small>
           </NuxtLink>
         </li>
       </ul>
     </section>
 
-    <section v-if="pastWalks.length" v-reveal class="chapter">
+    <section v-if="pastWalks.length" class="chapter">
       <ChapterHead title="From the last walks" />
       <ul class="b-ruled">
         <li v-for="walk in pastWalks" :key="walk.id">
@@ -117,12 +117,12 @@ useShareMeta({
           <NuxtLink :to="walkPath(walk)" class="row-link">
             {{ walk.title }}
             <small>
-              {{ formatWalkDate(walk.date) }}<template v-if="produced(walk)"> · {{ produced(walk) }}</template>
+              {{ formatWalkDate(walk.date) }}<template v-if="produced(walk)">, {{ produced(walk) }}</template>
             </small>
           </NuxtLink>
         </li>
       </ul>
-      <p class="b-kicker albums-link"><NuxtLink to="/albums">Albums from the walks →</NuxtLink></p>
+      <p class="b-kicker albums-link"><NuxtLink to="/albums">Albums from the walks</NuxtLink></p>
     </section>
   </div>
 </template>
@@ -139,12 +139,12 @@ useShareMeta({
   display: block;
 }
 .row-link:hover {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 .albums-link {
   margin-top: var(--space-4);
 }
 .albums-link a {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 </style>

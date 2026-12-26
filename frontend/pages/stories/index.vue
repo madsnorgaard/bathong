@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Stories index (W3): the newest essay gets the asymmetric hero row so the
- * index always leads with an editorial decision; an even three-up grid
+ * index always leads with an editorial decision; an even two-up grid
  * below; filters are words, five at most. Honest at one essay, honest at
  * four hundred.
  */
@@ -79,7 +79,7 @@ function frameCount(essay: Essay): number {
     <div class="head-row">
       <ChapterHead title="Stories" :level="1" />
       <nav v-if="tags.length > 1" class="filters b-kicker" aria-label="Filter stories">
-        <NuxtLink to="/stories" :class="{ active: !activeTag }" :aria-current="!activeTag ? 'true' : undefined">all</NuxtLink>
+        <NuxtLink to="/stories" :class="{ active: !activeTag }" :aria-current="!activeTag ? 'true' : undefined">All</NuxtLink>
         <NuxtLink
           v-for="tag in tags"
           :key="tag"
@@ -101,23 +101,22 @@ function frameCount(essay: Essay): number {
          1x and 2x to the srcset, and xs is 480, so without the 390 key a
          390px phone at 2x (asking for 780) finds nothing between 504w and
          960w and takes 960w for a 344px box. 390:100vw adds the 780w that
-         fits it; lg and xl carry the 60vw column past 1008w on desktop. -->
+         fits it; lg and xl carry the 66vw column past 1008w on desktop. -->
     <NuxtLink v-if="hero" :to="`/stories/${hero.slug}`" class="hero">
       <BFrame
         :src="leadSrc(hero)"
         :alt="leadAlt(hero)"
         :credit="leadCredit(hero)"
-        sizes="390:100vw xs:100vw md:60vw lg:60vw xl:60vw"
+        sizes="390:100vw xs:100vw md:66vw lg:66vw xl:66vw"
         class="hero-frame"
       />
       <div class="hero-meta">
         <h2 class="b-display-2">{{ hero.title }}</h2>
         <p v-if="hero.deck" class="deck">{{ hero.deck }}</p>
         <p class="b-caption">
-          {{ frameCount(hero) }} frames · © {{ leadCredit(hero) }}
-          <template v-if="hero.publishedDate"> · {{ formatWalkDate(hero.publishedDate) }}</template>
+          {{ frameCount(hero) }} frames<template v-if="hero.publishedDate">, {{ formatWalkDate(hero.publishedDate) }}</template>
         </p>
-        <span class="b-kicker read">Read →</span>
+        <span class="b-kicker"><span class="text-link">Read the essay</span></span>
       </div>
     </NuxtLink>
 
@@ -128,11 +127,11 @@ function frameCount(essay: Essay): number {
           :src="leadSrc(essay)"
           :alt="leadAlt(essay)"
           :credit="leadCredit(essay)"
-          sizes="390:100vw xs:100vw md:33vw lg:33vw xl:33vw"
+          sizes="390:100vw xs:100vw md:50vw lg:50vw xl:50vw"
           class="card-frame"
         />
         <h3 class="b-display-2">{{ essay.title }}</h3>
-        <p class="b-caption">{{ frameCount(essay) }} frames · © {{ leadCredit(essay) }}</p>
+        <p class="b-caption">{{ frameCount(essay) }} frames</p>
       </NuxtLink>
     </div>
   </div>
@@ -155,19 +154,15 @@ function frameCount(essay: Essay): number {
 }
 .filters a.active,
 .filters a:hover {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 .hero {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 2fr 1fr;
   gap: var(--space-4);
   align-items: end;
   color: inherit;
   margin-bottom: var(--space-6);
-}
-.hero-frame,
-.card-frame {
-  border: 1px solid var(--grey-line);
 }
 .hero-meta {
   display: flex;
@@ -180,15 +175,12 @@ function frameCount(essay: Essay): number {
 }
 .hero:hover .b-display-2,
 .card:hover .b-display-2 {
-  color: var(--signal);
-}
-.read {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4) var(--space-3);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6) var(--space-4);
 }
 .card {
   display: flex;

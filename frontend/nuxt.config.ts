@@ -83,7 +83,7 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: 'Archivo Black', provider: 'google', weights: [400] },
-      { name: 'Space Grotesk', provider: 'google', weights: [400, 500, 700] },
+      { name: 'Archivo', provider: 'google', weights: [400, 500, 600] },
       { name: 'Space Mono', provider: 'google', weights: [400], styles: ['normal', 'italic'] },
     ],
   },
