@@ -39,8 +39,8 @@ test('a member signs in, lands on the account page, and can sign out', async ({ 
   await page.getByRole('button', { name: /Sign out/ }).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('link', { name: /Sign in/ }).first()).toBeVisible()
-  // anonymous again: Join is back and leads to making an account
-  await expect(page.locator('header.nav').getByRole('link', { name: /Join/ })).toHaveAttribute('href', '/account/sign-up')
+  // anonymous again: Join is back and leads to the offer
+  await expect(page.locator('header.nav').getByRole('link', { name: /Join/ })).toHaveAttribute('href', '/join')
 
   await page.goto('/account')
   await expect(page).toHaveURL(/\/account\/sign-in/)

@@ -1,14 +1,16 @@
 <script setup lang="ts">
 /**
- * A photograph in the 2px ink frame. contrast(1.05) and nothing else comes
- * from .b-frame in components.css. Flat --paper-dim placeholder, no blur-up.
- * Ratios: 3/2 default, 21/9 lead, 4/5 portrait, 1/1 social only.
+ * A photograph and its wall label. The label hangs below the print and never
+ * covers it; nothing is filtered or tinted. `aspect` is the file's own
+ * width / height and shows the frame whole; without it the print is held to a
+ * ratio: 3/2 default, 21/9 wide, 4/5 portrait, 1/1 social only.
  */
 const props = withDefaults(
   defineProps<{
     src?: string | null
     alt?: string
     ratio?: 'default' | 'wide' | 'tall' | 'square'
+    aspect?: number | null
     credit?: string
     captionIndex?: string
     place?: string
@@ -50,30 +52,51 @@ const ratioClass = computed(() => ({
 </script>
 
 <template>
-  <figure class="b-frame frame-holder" :class="ratioClass">
-    <NuxtPicture
-      v-if="src"
-      :src="src"
-      :alt="alt"
-      :sizes="phoneSizes"
-      format="avif,webp"
-      :loading="eager ? 'eager' : 'lazy'"
-      :preload="eager"
-      :img-attrs="{ class: 'frame-img' }"
-    />
-    <div v-else class="photo-slot b-caption">PHOTO SLOT</div>
+  <figure class="b-frame hung" :class="ratioClass">
+    <div class="print" :style="aspect ? { aspectRatio: String(aspect) } : undefined">
+      <NuxtPicture
+        v-if="src"
+        :src="src"
+        :alt="alt"
+        :sizes="phoneSizes"
+        format="avif,webp"
+        :loading="eager ? 'eager' : 'lazy'"
+        :preload="eager"
+        :img-attrs="{ class: 'frame-img' }"
+      />
+      <div v-else class="photo-slot b-caption">Photo slot</div>
+    </div>
     <slot />
     <FrameCaption v-if="credit" :credit="credit" :index="captionIndex" :place="place" :time="time" />
   </figure>
 </template>
 
 <style scoped>
-.frame-holder {
-  background: var(--paper-dim); /* the honest placeholder: flat, no shimmer */
+/* the figure is print plus label, so the ratio and the edge move to the print */
+.hung {
+  aspect-ratio: auto;
+  overflow: visible;
+  border: 0;
+  filter: none;
   margin: 0;
 }
-.frame-holder :deep(picture),
-.frame-holder :deep(.frame-img) {
+.print {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--ink-lift);
+}
+.b-frame--wide .print {
+  aspect-ratio: 21 / 9;
+}
+.b-frame--tall .print {
+  aspect-ratio: 4 / 5;
+}
+.b-frame--square .print {
+  aspect-ratio: 1;
+}
+.print :deep(picture),
+.print :deep(.frame-img) {
   display: block;
   width: 100%;
   height: 100%;
@@ -84,8 +107,6 @@ const ratioClass = computed(() => ({
   inset: 0;
   display: grid;
   place-items: center;
-  /* the slot is a paper panel wherever the frame stands: its label takes the
-     paper plate's quiet text, not the ink page's (2.14:1 on paper-dim) */
-  color: var(--grey-ink);
+  color: var(--grey-ghost);
 }
 </style>

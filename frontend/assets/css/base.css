@@ -7,5 +7,4 @@ img{max-width:100%;display:block}
 a{color:var(--jacaranda-deep);text-decoration:none}
 a:hover{color:var(--ink)}
 :focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
-.on-ink a{color:var(--signal)}
-.on-ink a:hover{color:var(--paper)}
+.on-ink a{color:var(--link-on-dark)}

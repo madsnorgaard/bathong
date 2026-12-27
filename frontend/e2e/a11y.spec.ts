@@ -17,6 +17,7 @@ const PAGES: [name: string, path: string][] = [
   ['an album', '/albums/demo-behind-the-walk'],
   ['the reader', '/stories/demo-reader-essay'],
   ['the archive', '/archive'],
+  ['join', '/join'],
 ]
 
 const VIEWPORTS: [name: string, size: { width: number; height: number }][] = [
@@ -49,9 +50,7 @@ for (const [viewportName, viewport] of VIEWPORTS) {
 
     for (const [name, path] of PAGES) {
       test(`${name} has no serious or critical violation`, async ({ page }) => {
-        // Reduced motion puts every v-reveal chapter on the page at once:
-        // without it a chapter below the fold is transparent and axe skips
-        // its text, or meets it halfway through the fade.
+        // Nothing moves on its own; reduced motion settles the hover and menu fades too.
         await page.emulateMedia({ reducedMotion: 'reduce' })
         await gotoHydrated(page, path)
         expect(await seriousViolations(page)).toEqual([])

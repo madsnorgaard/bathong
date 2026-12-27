@@ -36,7 +36,7 @@ onMounted(() => {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead :title="emailChange ? 'Confirm your new email' : 'Confirm your email'" />
+    <ChapterHead :title="emailChange ? 'Confirm your new email' : 'Confirm your email'" :level="1" />
     <div class="account-form">
       <template v-if="!token">
         <p>This link is missing its token. Open the link from the email again, or ask for a new one.</p>
@@ -48,17 +48,17 @@ onMounted(() => {
       <template v-else-if="state === 'done' && emailChange">
         <p class="b-lede">Your new address is set.</p>
         <p>You were signed out everywhere. Sign in with it.</p>
-        <BButton to="/account/sign-in" variant="ghost">Sign in →</BButton>
+        <BButton to="/account/sign-in" variant="ghost">Sign in</BButton>
       </template>
       <template v-else-if="state === 'done'">
         <p class="b-lede">Confirmed.</p>
         <p>Your email is confirmed. Sign in to your desk.</p>
-        <BButton to="/account/sign-in" variant="ghost">Sign in →</BButton>
+        <BButton to="/account/sign-in" variant="ghost">Sign in</BButton>
       </template>
       <template v-else-if="emailChange">
         <p class="b-lede">That link did not work.</p>
         <p class="b-caption error" role="alert">{{ errorMessage }}</p>
-        <p class="b-caption"><NuxtLink to="/account/security">Ask for the change again from your security page →</NuxtLink></p>
+        <p class="b-caption"><NuxtLink to="/account/security">Ask for the change again from your security page</NuxtLink></p>
       </template>
       <template v-else>
         <p class="b-lede">That link did not work.</p>

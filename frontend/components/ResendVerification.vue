@@ -35,7 +35,7 @@ async function submit() {
       <BField v-model="email" label="Email" name="resend-email" type="email" required autocomplete="email" />
       <p v-if="errorMessage" class="b-caption error" role="alert">{{ errorMessage }}</p>
       <BButton type="submit" variant="ghost" size="sm" :disabled="pending || !email">
-        {{ pending ? 'Sending...' : 'Send it again →' }}
+        {{ pending ? 'Sending...' : 'Send it again' }}
       </BButton>
     </form>
   </div>

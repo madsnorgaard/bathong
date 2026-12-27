@@ -5,7 +5,7 @@ import { gotoHydrated } from './helpers/account'
  * UX verification against the direction doc's explicit rules:
  * mobile at 360px is the majority case (W7), hit targets never below 44px,
  * focus is a 3px jacaranda outline never removed, reduced motion stops the
- * ticker and reveals, the lead crops to 4/5 on a phone, no horizontal
+ * every loop, the lead is shown whole on a phone, no horizontal
  * scroll, and the page still reads without JavaScript (the data-budget
  * visitor's worst case).
  */
@@ -22,16 +22,19 @@ async function noHorizontalScroll(page: Page) {
 test.describe('mobile, the majority case', () => {
   test.use({ viewport: MOBILE })
 
-  test('home: no horizontal scroll, lead crops to 4/5, programme chapter directly under the lead', async ({ page }) => {
+  test('home: no horizontal scroll, lead shown whole, programme chapter directly under the lead', async ({ page }) => {
     await gotoHydrated(page, '/')
     await noHorizontalScroll(page)
 
-    const lead = page.locator('.lead-frame')
+    const lead = page.locator('.lead-frame .print')
     const box = await lead.boundingBox()
     expect(box).not.toBeNull()
-    // 21/9 on a phone is a stripe; W7 mandates a 4/5 crop.
-    const ratio = box!.width / box!.height
-    expect(ratio, 'lead frame should be 4/5 portrait on mobile').toBeLessThan(1)
+    // never a crop: the print takes the shape of the file it shows
+    const file = await lead.locator('img').evaluate(async (img: HTMLImageElement) => {
+      await img.decode()
+      return img.naturalWidth / img.naturalHeight
+    })
+    expect(box!.width / box!.height, 'the lead keeps the ratio it was shot in').toBeCloseTo(file, 1)
 
     // the walk chapter follows the lead before anything else
     const leadY = box!.y
@@ -144,26 +147,19 @@ test.describe('keyboard and focus', () => {
 })
 
 test.describe('reduced motion', () => {
-  test('the ticker stops and reveals are visible without scrolling', async ({ page }) => {
+  test('nothing loops and nothing waits for a scroll to appear', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await gotoHydrated(page, '/')
     const emulated = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
     expect(emulated, 'reduced-motion emulation must be active').toBe(true)
-    // motion.css collapses every animation to 0s under reduced motion; the
-    // ticker may keep its name but must have no effective duration.
-    const ticker = await page
-      .locator('.b-ticker .track')
-      .evaluate((el) => ({
-        name: getComputedStyle(el).animationName,
-        duration: getComputedStyle(el).animationDuration,
-      }))
-    expect(ticker.name === 'none' || ticker.duration === '0s', 'ticker must not loop').toBe(true)
-
-    // reveal elements must not be stuck invisible
-    const hidden = await page.evaluate(() =>
-      [...document.querySelectorAll('.reveal')].filter((el) => getComputedStyle(el).opacity === '0').length,
+    const looping = await page.evaluate(() =>
+      document.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity).length,
     )
-    expect(hidden, 'no reveal element may stay invisible under reduced motion').toBe(0)
+    expect(looping, 'no animation may loop').toBe(0)
+    const hidden = await page.evaluate(() =>
+      [...document.querySelectorAll('main section')].filter((el) => getComputedStyle(el).opacity === '0').length,
+    )
+    expect(hidden, 'no section may wait for a scroll').toBe(0)
   })
 })
 

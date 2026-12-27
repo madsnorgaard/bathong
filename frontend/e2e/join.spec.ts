@@ -28,7 +28,7 @@ test('a new member joins on the annual plan, pays by reference, and gets a card 
   const headerJoin = page.locator('header.nav').getByRole('link', { name: /Join/ })
   await expect(headerJoin).toHaveAttribute('href', '/account/join')
   await expect(page.locator('header.nav').getByRole('link', { name: /Account/ })).toHaveAttribute('href', '/account')
-  await page.getByRole('link', { name: /^Join$/ }).click()
+  await page.locator('nav[aria-label="Account"]').getByRole('link', { name: /^Join$/ }).click()
   await expect(page).toHaveURL(/\/account\/join$/)
   await expect(page.getByRole('heading', { name: /Choose a plan/ })).toBeVisible()
   await expect(page.getByText('Plus R 250 to join, once.')).toBeVisible()

@@ -48,12 +48,6 @@ const about = computed(() => richTextBlocks(exhibition.value?.description as nev
 type WallFrame = (typeof frames.value)[number]
 
 const ratio = (m: Media | null | undefined) => (m?.width && m?.height ? m.width / m.height : 1.5)
-// The album stagger (wide/narrow alternating); a portrait always takes the
-// narrow cell, so it is never taller than the screen it is seen on.
-function frameSpan(frame: WallFrame, i: number): 'wide' | 'narrow' {
-  if (ratio(frame.image) < 1) return 'narrow'
-  return i % 4 === 0 || i % 4 === 3 ? 'wide' : 'narrow'
-}
 function frameAlt(frame: WallFrame): string {
   return frame.image.alt || frame.caption || ''
 }
@@ -90,7 +84,7 @@ useShareMeta({
 <template>
   <div v-if="exhibition">
     <section class="chapter head">
-      <p class="b-kicker">Exhibition · {{ exhibitionPhaseLabel(phase) }}</p>
+      <p class="b-kicker">Exhibition, {{ exhibitionPhaseLabel(phase) }}</p>
       <h1 class="b-display-1">{{ exhibition.title }}</h1>
       <p v-if="photographers.length" class="b-caption byline">
         Photographs ©
@@ -121,7 +115,7 @@ useShareMeta({
         preload
         :img-attrs="{ class: 'run-img' }"
       />
-      <FrameCaption standalone :credit="hero.credit?.trim() || 'Bathong. Collective'" />
+      <FrameCaption :credit="hero.credit?.trim() || 'Bathong. Collective'" />
     </figure>
     <figure v-else-if="opener" class="lead frame" :style="{ '--ratio': ratio(opener.image) }">
       <a
@@ -144,7 +138,6 @@ useShareMeta({
         />
       </a>
       <FrameCaption
-        standalone
         :credit="frameCredit(opener)"
         :place="opener.location ?? undefined"
         :time="opener.year ? String(opener.year) : undefined"
@@ -171,7 +164,7 @@ useShareMeta({
           </component>
           <p v-else>{{ block.text }}</p>
         </template>
-        <p v-if="exhibition.partners" class="b-caption partners">Partners · {{ exhibition.partners }}</p>
+        <p v-if="exhibition.partners" class="b-caption partners">Partners, {{ exhibition.partners }}</p>
       </div>
     </section>
     <section v-else-if="about.length" class="chapter chapter--paper about">
@@ -194,12 +187,12 @@ useShareMeta({
     <!-- the wall: every frame whole, in hanging order, its maker under it -->
     <section v-if="wall.length" class="chapter wall">
       <ChapterHead title="The frames" />
-      <div class="run">
+      <div class="run hang">
         <figure
-          v-for="(frame, i) in wall"
+          v-for="frame in wall"
           :key="frame.id"
           class="cell frame"
-          :class="[frameSpan(frame, i), { dropped: i % 2 === 1 }]"
+          :style="{ '--r': mediaAspect(frame.image) }"
         >
           <a
             :href="frameFullSrc(frame)"
@@ -220,7 +213,6 @@ useShareMeta({
             />
           </a>
           <FrameCaption
-            standalone
             :credit="frameCredit(frame)"
             :place="frame.location ?? undefined"
             :time="frame.year ? String(frame.year) : undefined"
@@ -234,7 +226,7 @@ useShareMeta({
     </section>
 
     <!-- where the frames come from: each essay a door, its lead frame as shot -->
-    <section v-if="essays.length" v-reveal class="chapter">
+    <section v-if="essays.length" class="chapter">
       <ChapterHead title="The essays" />
       <div class="essays">
         <NuxtLink v-for="essay in essays" :key="essay.id" :to="`/stories/${essay.slug}`" class="essay">
@@ -249,18 +241,18 @@ useShareMeta({
               loading="lazy"
               :img-attrs="{ class: 'run-img' }"
             />
-            <FrameCaption standalone :credit="essayLead(essay)!.credit" />
+            <FrameCaption :credit="essayLead(essay)!.credit" />
           </figure>
           <div class="essay-words">
             <h3 class="b-display-2">{{ essay.title }}</h3>
             <p v-if="essay.deck" class="deck">{{ essay.deck }}</p>
-            <span class="b-kicker door">Read the essay →</span>
+            <span class="b-kicker door">Read the essay</span>
           </div>
         </NuxtLink>
       </div>
     </section>
 
-    <p class="b-kicker back"><NuxtLink to="/exhibitions">All exhibitions →</NuxtLink></p>
+    <p class="b-kicker back"><NuxtLink to="/exhibitions">All exhibitions</NuxtLink></p>
   </div>
 </template>
 
@@ -286,7 +278,7 @@ useShareMeta({
   color: var(--paper);
 }
 .byline a:hover {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 .facts {
   display: grid;
@@ -322,15 +314,13 @@ useShareMeta({
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--grey-line);
-  border-bottom: 0;
 }
 
 /* the plate: jacaranda carries the dates and the venue, paper carries the
    words. The dates run the full width; the venue and the print share the
    row under them. */
 .plate {
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-6) var(--gutter);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-3) var(--space-4);
@@ -384,33 +374,17 @@ useShareMeta({
   gap: var(--space-2);
 }
 .share {
-  padding: var(--space-4) var(--space-4) 0;
+  padding: var(--space-4) var(--gutter) 0;
   color: var(--grey-ghost);
 }
 .wall {
   padding-top: var(--space-5);
 }
 
-/* the run: the album stagger, natural ratios - never crop to fill */
-.run {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: var(--space-5) var(--space-4);
-  align-items: start;
-}
 .cell {
   margin: 0;
   display: flex;
   flex-direction: column;
-}
-.cell.wide {
-  grid-column: span 7;
-}
-.cell.narrow {
-  grid-column: span 5;
-}
-.cell.dropped {
-  margin-top: var(--space-6);
 }
 .open {
   display: block;
@@ -454,7 +428,7 @@ useShareMeta({
   gap: var(--space-2);
 }
 .essay:hover .b-display-2 {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 .deck {
   color: var(--grey-fog);
@@ -462,16 +436,16 @@ useShareMeta({
 }
 .door {
   margin-top: var(--space-2);
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .back {
-  padding: 0 var(--space-4) var(--space-5);
+  padding: 0 var(--gutter) var(--space-5);
 }
 .back a {
   color: var(--grey-ghost);
 }
 .back a:hover {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 @media (max-width: 840px) {
   .where,
@@ -480,13 +454,6 @@ useShareMeta({
   }
   .about-card {
     margin-top: var(--space-4);
-  }
-  .cell.wide,
-  .cell.narrow {
-    grid-column: span 12;
-  }
-  .cell.dropped {
-    margin-top: 0;
   }
   .essays {
     gap: var(--space-5);

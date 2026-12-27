@@ -36,7 +36,7 @@ async function workshopId(request: import('@playwright/test').APIRequestContext,
 
 test('the workshops index is the next workshop: plate, venue, price, practical lines, RSVP', async ({ page }) => {
   await page.goto('/workshops')
-  await expect(page.getByText(/Next workshop · № \d{3}/)).toBeVisible()
+  await expect(page.getByText(/Next workshop № \d{3}/)).toBeVisible()
   // the plate names the subject: the workshop title rides above the date
   await expect(page.locator('.event-title')).toHaveText('Demo: the next workshop')
   await expect(page.getByText('Demo venue, Pretoria').first()).toBeVisible()
@@ -48,7 +48,7 @@ test('the workshops index is the next workshop: plate, venue, price, practical l
   await expect(invite).toBeVisible()
   await expect(invite).toHaveAttribute('href', /\/_ipx\//)
   await expect(invite).toHaveAttribute('target', '_blank')
-  await expect(invite.getByText('Open the full invite →')).toBeVisible()
+  await expect(invite.getByText('Open the full invite')).toBeVisible()
   // who runs it, and with whom: several partners, logos on the paper ground
   await expect(page.getByText(/Facilitated by/)).toBeVisible()
   const partners = page.locator('.partners')
@@ -120,7 +120,7 @@ test('an RSVP names exactly one event, and a held workshop takes none', async ({
 test('a held workshop is the record: facts, facilitator, and its gallery', async ({ page }) => {
   await page.goto('/workshops/demo-past-workshop')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Demo: the workshop that was')
-  await expect(page.getByText(/№ \d{3} · held/)).toBeVisible()
+  await expect(page.getByText(/№ \d{3}, held/)).toBeVisible()
   await expect(page.getByText('Demo venue, Pretoria').first()).toBeVisible()
   // scoped to the facts list: the gallery card carries the same name
   await expect(page.locator('.facts').getByRole('link', { name: 'Alet Pretorius' })).toHaveAttribute(

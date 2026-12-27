@@ -27,7 +27,7 @@ const fullSrc = computed(() => (src.value ? img(src.value, { width: 2200, qualit
       loading="lazy"
       :img-attrs="{ class: 'invite-img' }"
     />
-    <span class="b-kicker open">Open the full invite →</span>
+    <span class="b-kicker open">Open the full invite</span>
   </a>
 </template>
 
@@ -49,7 +49,7 @@ const fullSrc = computed(() => (src.value ? img(src.value, { width: 2200, qualit
   border: 1px solid var(--grey-line);
 }
 .open {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .invite:hover .open {
   text-decoration: underline;

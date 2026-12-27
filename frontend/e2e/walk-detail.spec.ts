@@ -14,7 +14,7 @@ const PAST = '/walks/demo-past-walk'
 test('a walked walk is the record: facts, leaders, route, and the work it produced', async ({ page }) => {
   await page.goto(PAST)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Demo: the walk that was')
-  await expect(page.getByText(/№ \d{3} · walked/)).toBeVisible()
+  await expect(page.getByText(/№ \d{3}, walked/)).toBeVisible()
   await expect(page.getByText('Church Square, Pretoria').first()).toBeVisible()
   // a walk can be led by several members: both names, both linked. Scoped
   // to the facts list because the gallery cards carry the same names.
@@ -69,7 +69,7 @@ test('the record shares its own C4 card', async ({ page }) => {
 test('an upcoming walk is the event: the plate, the route and the RSVP', async ({ page }) => {
   await gotoHydrated(page, '/walks/demo-next-walk')
   await expect(page.locator('.event')).toBeVisible()
-  await expect(page.getByText(/Next walk · № \d{3}/)).toBeVisible()
+  await expect(page.getByText(/Next walk № \d{3}/)).toBeVisible()
   await expect(page.locator('.route-map')).toBeVisible()
   await expect(page.locator('#rsvp')).toBeVisible()
   await expect(page.getByLabel(/^Name/)).toBeVisible()

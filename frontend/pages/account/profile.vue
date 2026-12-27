@@ -110,14 +110,14 @@ async function save() {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead title="Profile" />
+    <ChapterHead title="Profile" :level="1" />
     <AccountNav />
 
     <!-- no profile yet: it arrives with the membership -->
     <section v-if="!person" class="account-form">
       <p class="b-lede">Your profile arrives with your membership.</p>
       <p>When your first payment shows, your page is made with your member number on it. Then you fill it in here.</p>
-      <BButton to="/account/join" variant="signal">Join →</BButton>
+      <BButton to="/account/join" variant="signal">Join</BButton>
     </section>
 
     <template v-else>
@@ -151,7 +151,7 @@ async function save() {
 
       <form class="account-form" novalidate @submit.prevent="save">
         <p class="b-caption muted">
-          {{ person.name }}<template v-if="person.memberNumber"> · Member № {{ String(person.memberNumber).padStart(4, '0') }}</template>.
+          {{ person.name }}<template v-if="person.memberNumber">, Member № {{ String(person.memberNumber).padStart(4, '0') }}</template>.
           Name and number are set by the collective; write to us for a change.
         </p>
         <BField v-model="basedIn" label="Based in" name="basedIn" placeholder="Pretoria" :maxlength="80" />
@@ -170,8 +170,8 @@ async function save() {
         <p v-if="errorMessage" class="b-caption error" role="alert">{{ errorMessage }}</p>
         <p v-else-if="saved" class="b-caption ok" role="status">Saved.</p>
         <div class="actions">
-          <BButton type="submit" variant="ghost" :disabled="saving">{{ saving ? 'Saving...' : 'Save →' }}</BButton>
-          <NuxtLink v-if="person?.onRoster && person?.slug" :to="`/photographers/${person?.slug}`" class="b-caption">Your public page →</NuxtLink>
+          <BButton type="submit" variant="ghost" :disabled="saving">{{ saving ? 'Saving...' : 'Save' }}</BButton>
+          <NuxtLink v-if="person?.onRoster && person?.slug" :to="`/photographers/${person?.slug}`" class="b-caption">Your public page</NuxtLink>
         </div>
       </form>
     </template>
@@ -233,7 +233,7 @@ async function save() {
   color: var(--grey-fog);
 }
 .actions a:hover {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 .ok {
   color: var(--signal);

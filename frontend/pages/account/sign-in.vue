@@ -43,7 +43,7 @@ async function submit() {
 
 <template>
   <div class="chapter account-chapter">
-    <ChapterHead title="Sign in" />
+    <ChapterHead title="Sign in" :level="1" />
     <form class="account-form" novalidate @submit.prevent="submit">
       <BField v-model="email" label="Email" name="email" type="email" required autocomplete="email" />
       <BField
@@ -57,12 +57,12 @@ async function submit() {
       <p v-if="errorMessage" class="b-caption error" role="alert">{{ errorMessage }}</p>
       <ResendVerification v-if="unverified" :email="email.trim()" />
       <BButton type="submit" variant="ghost" :disabled="pending || !email || !password">
-        {{ pending ? 'Signing in...' : 'Sign in →' }}
+        {{ pending ? 'Signing in...' : 'Sign in' }}
       </BButton>
       <p class="b-caption">
         <NuxtLink to="/account/forgot">Forgotten your password?</NuxtLink>
         <span class="sep">·</span>
-        Not a member yet? <NuxtLink to="/account/sign-up">Make an account →</NuxtLink>
+        Not a member yet? <NuxtLink to="/account/sign-up">Make an account</NuxtLink>
       </p>
     </form>
   </div>
@@ -89,6 +89,6 @@ async function submit() {
   color: var(--grey-fog);
 }
 .b-caption a:hover {
-  color: var(--signal);
+  color: var(--hover-on-dark);
 }
 </style>

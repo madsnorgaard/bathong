@@ -98,23 +98,23 @@ const progress = ref({ current: 1, total: 0 })
       <div v-if="author" class="door-credit">
         <span class="b-credit">{{ author.name }}</span>
         <NuxtLink v-if="author.slug" :to="`/photographers/${author.slug}`" class="b-kicker">
-          View all work →
+          View all work
         </NuxtLink>
       </div>
       <NuxtLink v-if="fromWalk" :to="walkPath(fromWalk)" class="b-kicker from-walk">
-        From walk {{ walkNo(fromWalk) }}, {{ formatWalkDate(fromWalk.date) }} →
+        From walk {{ walkNo(fromWalk) }}, {{ formatWalkDate(fromWalk.date) }}
       </NuxtLink>
       <NuxtLink v-if="nextEssay" :to="`/stories/${nextEssay.slug}`" class="next b-display-2">
-        Next essay: {{ nextEssay.title }} →
+        Next essay: {{ nextEssay.title }}
       </NuxtLink>
-      <NuxtLink v-else to="/stories" class="next b-display-2">All stories →</NuxtLink>
+      <NuxtLink v-else to="/stories" class="next b-display-2">All stories</NuxtLink>
     </footer>
   </div>
 </template>
 
 <style scoped>
 .essay-head {
-  padding: var(--space-6) var(--space-4) 0;
+  padding: var(--space-6) var(--gutter) 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -129,7 +129,7 @@ const progress = ref({ current: 1, total: 0 })
   max-width: 62ch;
 }
 .share {
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-5) var(--gutter);
   color: var(--grey-ghost);
 }
 /* 44px to the thumb, the same line to the eye: the padding is taken back in margin */
@@ -142,7 +142,7 @@ const progress = ref({ current: 1, total: 0 })
 .door {
   background: var(--paper);
   color: var(--ink);
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-6) var(--gutter);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);

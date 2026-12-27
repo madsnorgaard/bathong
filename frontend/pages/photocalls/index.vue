@@ -40,7 +40,7 @@ useShareMeta({
     <template v-if="call">
       <!-- the loudest plate we make, used once -->
       <section class="chapter chapter--signal">
-        <p class="b-kicker">Photocall · open · {{ closesLine }}</p>
+        <p class="b-kicker">Photocall, open, {{ closesLine }}</p>
         <h1 class="b-display-1">{{ call.title }}</h1>
         <p v-if="call.maxImagesPerSubmission" class="b-caption">
           Up to {{ call.maxImagesPerSubmission }} frames
@@ -82,7 +82,7 @@ useShareMeta({
     </template>
 
     <section v-else class="chapter">
-      <ChapterHead title="Photocalls" />
+      <ChapterHead title="Photocalls" :level="1" />
       <p class="b-lede">
         No call is open right now. Photocall 001 opens after Walk № 001, and it lands here first.
         Anyone can enter, it costs nothing, you keep everything.

@@ -30,4 +30,6 @@
   --text-link:var(--jacaranda-deep);
   --border-color:var(--ink);
   --focus-ring:var(--jacaranda);
+  --link-on-dark:var(--paper);
+  --hover-on-dark:var(--signal);  /* signal answers: hover, focus, the open menu, Join, an open call */
 }

@@ -18,7 +18,7 @@ const contact = computed(() => settings.value?.contactEmail || 'hello@bathong.af
 
 <template>
   <div class="chapter">
-    <ChapterHead title="Privacy" />
+    <ChapterHead title="Privacy" :level="1" />
     <div class="notice">
       <p class="b-lede">
         Bathong. Collective keeps as little about you as it can, and tells you what it keeps.
@@ -96,7 +96,7 @@ const contact = computed(() => settings.value?.contactEmail || 'hello@bathong.af
   color: var(--grey-ghost);
 }
 .notice a {
-  color: var(--signal);
+  color: var(--link-on-dark);
 }
 .muted {
   color: var(--grey-ghost);

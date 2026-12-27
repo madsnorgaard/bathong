@@ -1,45 +1,55 @@
 <script setup lang="ts">
 /**
- * The caption capsule: index / place / time on the left, © credit on the
- * right. Mono, opaque bar, hard edge. Never a gradient, never over the image.
- * Standalone so it also works under full-bleed frames (reader, Phase 2).
+ * The wall label: who made it, then where and when. Below the photograph,
+ * never over it. In the reader and the viewer it also carries the index.
  */
 const props = defineProps<{
   credit: string
   index?: string
   place?: string
   time?: string
-  /** true renders it in flow (below a full-bleed frame) instead of absolutely inside a .b-frame */
-  standalone?: boolean
 }>()
 
-const left = computed(() => [props.index, props.place, props.time].filter(Boolean).join(' · '))
+const where = computed(() => [props.place, props.time].filter(Boolean).join(', '))
 </script>
 
 <template>
-  <figcaption class="caption" :class="{ standalone }">
-    <span v-if="left">{{ left }}</span>
-    <span v-else />
+  <figcaption class="caption label">
     <span class="b-credit">{{ credit }}</span>
+    <span v-if="where" class="where">{{ where }}</span>
+    <span v-if="index" class="index">{{ index }}</span>
   </figcaption>
 </template>
 
 <style scoped>
-/* .caption inside .b-frame is styled by components.css; the standalone
-   variant reproduces the same capsule in normal flow. */
-.standalone {
+.label.label {
   position: static;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: var(--track-label);
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  border-top: var(--border-frame);
-  color: var(--ink);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding: var(--space-2) 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--text-caption);
+  line-height: 1.45;
+}
+.b-credit {
+  font-weight: 500;
+  white-space: normal;
+}
+.where,
+.index {
+  color: var(--grey-ghost);
+}
+.index {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+:global(.chapter--paper .label .where),
+:global(.chapter--paper .label .index) {
+  color: var(--grey-ink);
 }
 </style>
