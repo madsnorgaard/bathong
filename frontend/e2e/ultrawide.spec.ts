@@ -21,7 +21,8 @@ for (const path of PAGES) {
       }
       window.scrollTo(0, 0)
     })
-    await page.waitForLoadState('networkidle')
+    // bounded: nothing below needs a decoded file, and a cold encode can outlast the test
+    await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {})
 
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(wide, 'pixels of horizontal overflow').toBeLessThanOrEqual(0)
