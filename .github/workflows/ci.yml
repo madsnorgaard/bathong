@@ -55,6 +55,8 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
+    # Normally about 12 minutes. A sick runner once hung here with no output.
+    timeout-minutes: 30
     needs: [frontend, backend]
     services:
       postgres:
